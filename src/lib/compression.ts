@@ -17,7 +17,7 @@ export interface CompressionOptions {
   maxWidth: number;
   targetSize: number; // in KB
   convertToWebP: boolean;
-  removeMetadata: boolean; // always true with canvas
+  removeMetadata: boolean;
 }
 
 export function generateId(): string {
@@ -47,17 +47,18 @@ async function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-function resizeAndCompress(
+function blobToCanvas(
   img: HTMLImageElement,
-  options: CompressionOptions,
+  maxWidth: number,
+  quality: number,
   outputType: string
 ): Blob | null {
   const canvas = document.createElement('canvas');
   let { width, height } = img;
 
-  if (width > options.maxWidth) {
-    height = Math.round((height / width) * options.maxWidth);
-    width = options.maxWidth;
+  if (width > maxWidth) {
+    height = Math.round((height / width) * maxWidth);
+    width = maxWidth;
   }
 
   canvas.width = width;
@@ -65,11 +66,9 @@ function resizeAndCompress(
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-
   ctx.drawImage(img, 0, 0, width, height);
 
-  // Convert canvas to blob synchronously via dataURL
-  const dataUrl = canvas.toDataURL(outputType, options.quality);
+  const dataUrl = canvas.toDataURL(outputType, quality);
   const byteString = atob(dataUrl.split(',')[1]);
   const ab = new ArrayBuffer(byteString.length);
   const ia = new Uint8Array(ab);
@@ -77,6 +76,22 @@ function resizeAndCompress(
     ia[i] = byteString.charCodeAt(i);
   }
   return new Blob([ab], { type: outputType });
+}
+
+/** Get blob from an ImageFile (file upload or URL) */
+async function getSourceBlob(imageFile: ImageFile): Promise<{ blob: Blob; objectUrl: string }> {
+  if (imageFile.file instanceof File) {
+    const objectUrl = URL.createObjectURL(imageFile.file);
+    return { blob: imageFile.file, objectUrl };
+  }
+  if (imageFile.url) {
+    const resp = await fetch(imageFile.url);
+    if (!resp.ok) throw new Error(`Fetch failed: ${resp.status}`);
+    const blob = await resp.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    return { blob, objectUrl };
+  }
+  throw new Error('No file or URL provided');
 }
 
 export async function compressImage(
@@ -88,59 +103,52 @@ export async function compressImage(
 
   const targetBytes = options.targetSize * 1024;
 
-  // Skip if already under target (only for file uploads where we know the size)
-  if (imageFile.originalSize > 0 && imageFile.originalSize <= targetBytes) {
-    const blob = imageFile.file instanceof File
-      ? imageFile.file
-      : await fetch(imageFile.url!).then(r => r.blob());
+  // Step 1: get the source blob & object URL
+  const { blob: sourceBlob, objectUrl } = await getSourceBlob(imageFile);
+  const actualOriginalSize = sourceBlob.size;
+
+  onProgress(25);
+
+  // Step 2: skip if already under target
+  if (actualOriginalSize <= targetBytes) {
+    URL.revokeObjectURL(objectUrl);
     onProgress(100);
-    return { blob, size: imageFile.originalSize };
-  }
-
-  onProgress(20);
-
-  let src: string;
-  if (imageFile.file) {
-    src = URL.createObjectURL(imageFile.file);
-  } else if (imageFile.url) {
-    // Fetch URL as blob first
-    const resp = await fetch(imageFile.url);
-    const blob = await resp.blob();
-    src = URL.createObjectURL(blob);
-  } else {
-    throw new Error('No file or URL provided');
+    return { blob: sourceBlob, size: actualOriginalSize };
   }
 
   onProgress(40);
 
-  const img = await loadImage(src);
-  
+  // Step 3: load image onto canvas
+  const img = await loadImage(objectUrl);
   onProgress(60);
 
-  const outputType = options.convertToWebP ? 'image/webp' : (imageFile.file?.type || 'image/jpeg');
-  
-  // Try with current quality first
-  let quality = options.quality;
-  let blob = resizeAndCompress(img, { ...options, quality }, outputType);
-  
-  onProgress(80);
+  // Determine output MIME type
+  const outputType = options.convertToWebP
+    ? 'image/webp'
+    : (sourceBlob.type || 'image/jpeg');
 
-  // If still over target, iteratively reduce quality
-  if (blob && blob.size > targetBytes && quality > 0.3) {
-    for (let q = quality - 0.1; q >= 0.2; q -= 0.05) {
-      const newBlob = resizeAndCompress(img, { ...options, quality: q }, outputType);
-      if (newBlob) {
-        blob = newBlob;
-        if (newBlob.size <= targetBytes) break;
+  // Step 4: try at requested quality
+  let quality = options.quality;
+  let resultBlob = blobToCanvas(img, options.maxWidth, quality, outputType);
+
+  onProgress(75);
+
+  // Step 5: iteratively reduce quality until under target
+  if (resultBlob && resultBlob.size > targetBytes) {
+    for (let q = quality - 0.05; q >= 0.2; q -= 0.05) {
+      const attempt = blobToCanvas(img, options.maxWidth, q, outputType);
+      if (attempt) {
+        resultBlob = attempt;
+        if (attempt.size <= targetBytes) break;
       }
     }
   }
 
-  URL.revokeObjectURL(src);
+  URL.revokeObjectURL(objectUrl);
   onProgress(100);
 
-  if (!blob) throw new Error('Compression failed');
-  return { blob, size: blob.size };
+  if (!resultBlob) throw new Error('Compression failed');
+  return { blob: resultBlob, size: resultBlob.size };
 }
 
 export async function fetchImageFromUrl(url: string): Promise<{ blob: Blob; name: string; size: number }> {
@@ -158,22 +166,13 @@ export async function processQueue(
   onUpdate: (id: string, updates: Partial<ImageFile>) => void,
   concurrency: number = 4
 ): Promise<void> {
-  const queue = [...images].filter(img => img.status === 'pending');
+  // Only process pending images
+  const queue = images.filter(img => img.status === 'pending');
   let index = 0;
 
   async function processNext(): Promise<void> {
     while (index < queue.length) {
       const current = queue[index++];
-      
-      // Skip if already under target (only when originalSize is known > 0)
-      if (current.originalSize > 0 && current.originalSize <= options.targetSize * 1024) {
-        onUpdate(current.id, {
-          status: 'skipped',
-          compressedSize: current.originalSize,
-          progress: 100,
-        });
-        continue;
-      }
 
       onUpdate(current.id, { status: 'processing', progress: 0 });
 
@@ -182,12 +181,27 @@ export async function processQueue(
           onUpdate(current.id, { progress });
         });
 
-        onUpdate(current.id, {
-          status: 'done',
-          compressedSize: result.size,
-          compressedBlob: result.blob,
-          progress: 100,
-        });
+        // If the result is not smaller (image was already small), mark as skipped
+        const wasAlreadySmall = result.size === (current.originalSize || result.size)
+          && result.size <= options.targetSize * 1024;
+
+        if (wasAlreadySmall && current.originalSize > 0) {
+          onUpdate(current.id, {
+            status: 'skipped',
+            compressedSize: result.size,
+            compressedBlob: result.blob,
+            progress: 100,
+          });
+        } else {
+          onUpdate(current.id, {
+            status: 'done',
+            compressedSize: result.size,
+            compressedBlob: result.blob,
+            // Update originalSize for URL images where it was 0
+            originalSize: current.originalSize || result.size,
+            progress: 100,
+          });
+        }
       } catch (err) {
         onUpdate(current.id, {
           status: 'error',
@@ -198,6 +212,7 @@ export async function processQueue(
     }
   }
 
-  const workers = Array.from({ length: Math.min(concurrency, queue.length) }, () => processNext());
+  const workerCount = Math.max(1, Math.min(concurrency, queue.length));
+  const workers = Array.from({ length: workerCount }, () => processNext());
   await Promise.all(workers);
 }
