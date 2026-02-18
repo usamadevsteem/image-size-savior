@@ -72,9 +72,20 @@ const ImageItem: React.FC<ImageItemProps> = ({ image }) => {
           </div>
         )}
         {image.status === 'skipped' && (
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <SkipForward className="w-4 h-4" />
-            <span>Under target</span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+              <SkipForward className="w-3 h-3" />
+              <span>Already small</span>
+            </div>
+            {image.compressedBlob && (
+              <button
+                onClick={() => downloadSingle(image)}
+                className="p-1.5 rounded-lg hover:bg-secondary transition-colors"
+                title="Download original"
+              >
+                <Download className="w-4 h-4 text-muted-foreground hover:text-foreground" />
+              </button>
+            )}
           </div>
         )}
         {image.status === 'error' && (
