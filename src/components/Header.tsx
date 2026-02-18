@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Zap, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import logo from '@/assets/logo.png';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -17,14 +18,8 @@ const Header: React.FC = () => {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="container max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center group-hover:glow-primary transition-all">
-            <Zap className="w-5 h-5 text-primary-foreground" />
-          </div>
-          <div>
-            <span className="text-lg font-bold text-foreground tracking-tight">ImageSizePro</span>
-            <span className="hidden sm:inline text-xs text-muted-foreground ml-2">Bulk WebP Optimizer</span>
-          </div>
+        <Link to="/" className="flex items-center gap-2 group">
+          <img src={logo} alt="ImageSizePro Logo" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
