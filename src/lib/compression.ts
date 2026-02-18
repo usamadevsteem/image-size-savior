@@ -88,9 +88,11 @@ export async function compressImage(
 
   const targetBytes = options.targetSize * 1024;
 
-  // Skip if already under target
-  if (imageFile.originalSize <= targetBytes) {
-    const blob = imageFile.file || await fetch(imageFile.url!).then(r => r.blob());
+  // Skip if already under target (only for file uploads where we know the size)
+  if (imageFile.originalSize > 0 && imageFile.originalSize <= targetBytes) {
+    const blob = imageFile.file instanceof File
+      ? imageFile.file
+      : await fetch(imageFile.url!).then(r => r.blob());
     onProgress(100);
     return { blob, size: imageFile.originalSize };
   }
@@ -115,7 +117,7 @@ export async function compressImage(
   
   onProgress(60);
 
-  const outputType = options.convertToWebP ? 'image/webp' : 'image/webp';
+  const outputType = options.convertToWebP ? 'image/webp' : (imageFile.file?.type || 'image/jpeg');
   
   // Try with current quality first
   let quality = options.quality;
@@ -163,8 +165,8 @@ export async function processQueue(
     while (index < queue.length) {
       const current = queue[index++];
       
-      // Skip if already under target
-      if (current.originalSize <= options.targetSize * 1024) {
+      // Skip if already under target (only when originalSize is known > 0)
+      if (current.originalSize > 0 && current.originalSize <= options.targetSize * 1024) {
         onUpdate(current.id, {
           status: 'skipped',
           compressedSize: current.originalSize,
