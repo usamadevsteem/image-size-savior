@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DropZone from '@/components/DropZone';
@@ -74,12 +74,23 @@ const Index = () => {
   const [targetSize, setTargetSize] = useState(100);
   const [convertToWebP, setConvertToWebP] = useState(true);
 
+  // Ref to always access latest images without stale closure issues
+  const imagesRef = useRef<ImageFile[]>([]);
+
   const handleImagesAdded = useCallback((newImages: ImageFile[]) => {
-    setImages(prev => [...prev, ...newImages]);
+    setImages(prev => {
+      const updated = [...prev, ...newImages];
+      imagesRef.current = updated;
+      return updated;
+    });
   }, []);
 
   const handleUpdate = useCallback((id: string, updates: Partial<ImageFile>) => {
-    setImages(prev => prev.map(img => img.id === id ? { ...img, ...updates } : img));
+    setImages(prev => {
+      const updated = prev.map(img => img.id === id ? { ...img, ...updates } : img);
+      imagesRef.current = updated;
+      return updated;
+    });
   }, []);
 
   const startCompression = useCallback(async () => {
@@ -91,19 +102,27 @@ const Index = () => {
       convertToWebP,
       removeMetadata: true,
     };
-    setImages(prev => prev.map(img =>
-      img.status === 'error' ? { ...img, status: 'pending' as const, progress: 0 } : img
-    ));
-    await processQueue(images, options, handleUpdate);
+    // Reset errored images to pending using functional update, then use ref for latest list
+    setImages(prev => {
+      const reset = prev.map(img =>
+        img.status === 'error' ? { ...img, status: 'pending' as const, progress: 0 } : img
+      );
+      imagesRef.current = reset;
+      return reset;
+    });
+    // Small tick to let state settle, then use ref for the actual queue
+    await new Promise<void>(resolve => setTimeout(resolve, 0));
+    await processQueue(imagesRef.current, options, handleUpdate);
     setIsProcessing(false);
-  }, [images, quality, maxWidth, targetSize, convertToWebP, handleUpdate]);
+  }, [quality, maxWidth, targetSize, convertToWebP, handleUpdate]);
 
   const clearAll = useCallback(() => {
-    images.forEach(img => {
+    imagesRef.current.forEach(img => {
       if (img.preview) URL.revokeObjectURL(img.preview);
     });
+    imagesRef.current = [];
     setImages([]);
-  }, [images]);
+  }, []);
 
   const completedImages = images.filter(img => img.compressedBlob);
   const hasImages = images.length > 0;
