@@ -18,8 +18,8 @@ const Header: React.FC = () => {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="container max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 group">
-          <img src={logo} alt="ImageSizePro Logo" className="h-10 w-auto" />
+        <Link to="/" className="flex items-center group">
+          <img src={logo} alt="ImageSizePro Logo" className="h-16 w-auto -my-2" />
         </Link>
 
         {/* Desktop Nav */}
