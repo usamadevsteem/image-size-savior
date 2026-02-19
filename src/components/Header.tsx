@@ -19,7 +19,7 @@ const Header: React.FC = () => {
       <div className="container max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center group">
-          <img src={logo} alt="ImageSizePro Logo" className="h-12 w-auto" />
+          <img src={logo} alt="ImageSizePro Logo" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
