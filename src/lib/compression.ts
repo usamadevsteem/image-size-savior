@@ -51,15 +51,26 @@ function blobToCanvas(
   img: HTMLImageElement,
   maxWidth: number,
   quality: number,
-  outputType: string
+  outputType: string,
+  scaleOverride?: number
 ): Blob | null {
   const canvas = document.createElement('canvas');
   let { width, height } = img;
+
+  // Apply scale override (for iterative dimension reduction)
+  if (scaleOverride && scaleOverride < 1) {
+    width = Math.round(width * scaleOverride);
+    height = Math.round(height * scaleOverride);
+  }
 
   if (width > maxWidth) {
     height = Math.round((height / width) * maxWidth);
     width = maxWidth;
   }
+
+  // Minimum dimension guard
+  width = Math.max(width, 1);
+  height = Math.max(height, 1);
 
   canvas.width = width;
   canvas.height = height;
@@ -137,6 +148,17 @@ export async function compressImage(
   if (resultBlob && resultBlob.size > targetBytes) {
     for (let q = quality - 0.05; q >= 0.2; q -= 0.05) {
       const attempt = blobToCanvas(img, options.maxWidth, q, outputType);
+      if (attempt) {
+        resultBlob = attempt;
+        if (attempt.size <= targetBytes) break;
+      }
+    }
+  }
+
+  // Step 6: if still over target, reduce dimensions iteratively
+  if (resultBlob && resultBlob.size > targetBytes) {
+    for (let scale = 0.9; scale >= 0.1; scale -= 0.1) {
+      const attempt = blobToCanvas(img, options.maxWidth, 0.2, outputType, scale);
       if (attempt) {
         resultBlob = attempt;
         if (attempt.size <= targetBytes) break;
