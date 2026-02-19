@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
           {/* Brand */}
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center">
-              <img src={logo} alt="ImageSizePro Logo" className="h-16 w-auto -my-2" />
+              <img src={logo} alt="ImageSizePro Logo" className="h-10 w-auto" />
             </div>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
               Free bulk image compression tool. Reduce file size below 100KB while maintaining quality.
