@@ -1,4 +1,6 @@
 import React, { useState, useCallback, useRef } from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import DropZone from '@/components/DropZone';
 import CompressionSettings from '@/components/CompressionSettings';
 import ImageItem from '@/components/ImageItem';
@@ -128,6 +130,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Header />
       <main className="flex-1">
         {/* Hero Section */}
         <section className="container max-w-5xl mx-auto px-4 pt-16 pb-10 text-center">
@@ -276,8 +279,7 @@ const Index = () => {
           </button>
         </section>
       </main>
-
-      
+      <Footer />
     </div>
   );
 };
