@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart } from 'lucide-react';
-import logo from '@/assets/logo.png';
+import { Heart, Zap } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
@@ -10,9 +9,12 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="md:col-span-2 space-y-3">
-            <div className="flex items-center">
-              <img src={logo} alt="ImageSizePro Logo" className="h-10 w-auto" />
-            </div>
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center">
+                <Zap className="w-5 h-5 text-primary-foreground" />
+              </div>
+              <span className="text-lg font-bold text-foreground tracking-tight">ImageSizePro</span>
+            </Link>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
               Free bulk image compression tool. Reduce file size below 100KB while maintaining quality.
               100% client-side processing — your images never leave your browser.
