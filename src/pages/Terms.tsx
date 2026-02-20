@@ -1,11 +1,9 @@
 import React from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 const Terms = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <Header />
+      
       <main className="flex-1 container max-w-3xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-extrabold text-foreground tracking-tight mb-2">Terms & Conditions</h1>
         <p className="text-sm text-muted-foreground mb-10">Last updated: February 17, 2026</p>
@@ -85,7 +83,7 @@ const Terms = () => {
           </section>
         </div>
       </main>
-      <Footer />
+      
     </div>
   );
 };
