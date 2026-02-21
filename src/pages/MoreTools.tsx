@@ -1,0 +1,124 @@
+import React from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { Link } from 'react-router-dom';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio } from 'lucide-react';
+
+interface ToolCard {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+  path: string;
+  available: boolean;
+  badge?: string;
+}
+
+const tools: ToolCard[] = [
+  {
+    icon: Minimize2,
+    title: 'Image Compressor',
+    description: 'Compress and optimize images in bulk with adjustable quality, max width, and target size — 100% in your browser.',
+    path: '/',
+    available: true,
+  },
+  {
+    icon: RefreshCw,
+    title: 'Image Format Converter',
+    description: 'Convert images between PNG, JPG, WebP, SVG, GIF, AVIF, TIFF, HEIC & HEIF formats instantly.',
+    path: '/converter',
+    available: true,
+  },
+  {
+    icon: Ratio,
+    title: 'Image Resizer',
+    description: 'Resize images to exact dimensions or scale by percentage. Perfect for social media, thumbnails, and web.',
+    path: '#',
+    available: false,
+    badge: 'Coming Soon',
+  },
+  {
+    icon: Scissors,
+    title: 'Image Cropper',
+    description: 'Crop images with precise controls. Choose aspect ratios or freeform crop to get exactly what you need.',
+    path: '#',
+    available: false,
+    badge: 'Coming Soon',
+  },
+  {
+    icon: Palette,
+    title: 'Color Palette Extractor',
+    description: 'Extract dominant colors from any image. Get hex codes, RGB values, and ready-to-use color palettes.',
+    path: '#',
+    available: false,
+    badge: 'Coming Soon',
+  },
+  {
+    icon: Type,
+    title: 'Watermark Tool',
+    description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',
+    path: '#',
+    available: false,
+    badge: 'Coming Soon',
+  },
+];
+
+const MoreTools = () => {
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <Header />
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="container max-w-5xl mx-auto px-4 pt-16 pb-10 text-center">
+          <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-6 border border-primary/20">
+            <Sparkles className="inline w-3 h-3 mr-1 -mt-0.5" /> All Tools In One Place
+          </div>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-tight">
+            All Image <span className="text-gradient">Tools</span>
+          </h1>
+          <p className="mt-5 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            Free, fast, and private image tools that run entirely in your browser. No uploads, no sign-ups, no limits.
+          </p>
+        </section>
+
+        {/* Tools Grid */}
+        <section className="container max-w-5xl mx-auto px-4 pb-20">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tools.map(tool => (
+              <div
+                key={tool.title}
+                className={`group relative p-6 rounded-2xl bg-card border border-border transition-all duration-300
+                  ${tool.available ? 'hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5' : 'opacity-70'}`}
+              >
+                {tool.badge && (
+                  <span className="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs font-medium">
+                    {tool.badge}
+                  </span>
+                )}
+                <div className="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center mb-4">
+                  <tool.icon className="w-6 h-6 text-primary-foreground" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-2">{tool.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">{tool.description}</p>
+                {tool.available ? (
+                  <Link
+                    to={tool.path}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Open Tool <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                    <FileImage className="w-4 h-4" /> Coming soon
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default MoreTools;
