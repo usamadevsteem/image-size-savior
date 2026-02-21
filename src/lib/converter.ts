@@ -1,5 +1,13 @@
 export type OutputFormat = 'webp' | 'jpeg' | 'png';
 
+export const SUPPORTED_INPUT_FORMATS = [
+  'image/webp', 'image/jpeg', 'image/png', 'image/jpg',
+  'image/svg+xml', 'image/gif', 'image/avif',
+  'image/tiff', 'image/heic', 'image/heif',
+];
+
+export const ACCEPTED_EXTENSIONS = '.webp,.jpg,.jpeg,.png,.svg,.gif,.avif,.tiff,.tif,.heic,.heif';
+
 export interface ConvertFile {
   id: string;
   file: File;
@@ -32,6 +40,12 @@ export function detectFormat(file: File): string {
   if (['jpg', 'jpeg'].includes(ext)) return 'JPEG';
   if (ext === 'png') return 'PNG';
   if (ext === 'webp') return 'WebP';
+  if (ext === 'svg') return 'SVG';
+  if (ext === 'gif') return 'GIF';
+  if (ext === 'avif') return 'AVIF';
+  if (['tiff', 'tif'].includes(ext)) return 'TIFF';
+  if (ext === 'heic') return 'HEIC';
+  if (ext === 'heif') return 'HEIF';
   return ext.toUpperCase() || 'Unknown';
 }
 
