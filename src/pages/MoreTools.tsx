@@ -38,10 +38,9 @@ const tools: ToolCard[] = [
   {
     icon: Ratio,
     title: 'Image Resizer',
-    description: 'Resize images to exact dimensions or scale by percentage. Perfect for social media, thumbnails, and web.',
-    path: '#',
-    available: false,
-    badge: 'Coming Soon',
+    description: 'Resize images to exact dimensions, scale by percentage, or use social media presets. 100% in your browser.',
+    path: '/image-resizer',
+    available: true,
   },
   {
     icon: Scissors,
