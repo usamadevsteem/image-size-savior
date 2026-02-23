@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import About from "./pages/About";
 import Converter from "./pages/Converter";
 import MoreTools from "./pages/MoreTools";
+import BgRemover from "./pages/BgRemover";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/converter" element={<Converter />} />
+          <Route path="/background-remover" element={<BgRemover />} />
           <Route path="/more-tools" element={<MoreTools />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

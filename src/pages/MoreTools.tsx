@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -26,6 +26,13 @@ const tools: ToolCard[] = [
     title: 'Image Format Converter',
     description: 'Convert images between PNG, JPG, WebP, SVG, GIF, AVIF, TIFF, HEIC & HEIF formats instantly.',
     path: '/converter',
+    available: true,
+  },
+  {
+    icon: ImageOff,
+    title: 'Background Remover',
+    description: 'AI-powered background removal. Upload any image and get a clean, transparent PNG in seconds.',
+    path: '/background-remover',
     available: true,
   },
   {
