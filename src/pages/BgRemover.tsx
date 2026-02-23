@@ -2,7 +2,6 @@ import React, { useState, useCallback, useRef } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Upload, Download, Trash2, Loader2, ImageOff, Sparkles, Shield, Zap, HelpCircle, ArrowRight } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
 import { saveAs } from 'file-saver';
 
 interface BgFile {
@@ -49,16 +48,30 @@ const BgRemover = () => {
       const formData = new FormData();
       formData.append('image', file.file);
 
-      const { data, error } = await supabase.functions.invoke('remove-bg', {
-        body: formData,
-      });
+      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+      const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-      if (error) throw new Error(error.message);
+      const response = await fetch(
+        `https://${projectId}.supabase.co/functions/v1/remove-bg`,
+        {
+          method: 'POST',
+          headers: {
+            'apikey': anonKey,
+            'Authorization': `Bearer ${anonKey}`,
+          },
+          body: formData,
+        }
+      );
 
-      // data is a Blob when Content-Type is not JSON
-      const blob = data instanceof Blob ? data : new Blob([data], { type: 'image/png' });
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(`API error ${response.status}: ${errText}`);
+      }
+
+      const blob = await response.blob();
+      if (blob.size === 0) throw new Error('Empty result received');
+      
       const resultUrl = URL.createObjectURL(blob);
-
       setFiles(prev => prev.map(f => f.id === file.id ? { ...f, status: 'done', resultUrl } : f));
     } catch (e: any) {
       setFiles(prev => prev.map(f => f.id === file.id ? { ...f, status: 'error', error: e.message } : f));
