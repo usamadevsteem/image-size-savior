@@ -5,6 +5,7 @@ import { Zap, Menu, X } from 'lucide-react';
 const navLinks = [
   { label: 'Home', path: '/' },
   { label: 'Image Converter', path: '/converter' },
+  { label: 'BG Remover', path: '/background-remover' },
   { label: 'More Tools', path: '/more-tools' },
   { label: 'About', path: '/about' },
   { label: 'Privacy Policy', path: '/privacy' },
