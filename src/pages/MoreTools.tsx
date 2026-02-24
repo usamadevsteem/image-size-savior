@@ -46,9 +46,8 @@ const tools: ToolCard[] = [
     icon: Scissors,
     title: 'Image Cropper',
     description: 'Crop images with precise controls. Choose aspect ratios or freeform crop to get exactly what you need.',
-    path: '#',
-    available: false,
-    badge: 'Coming Soon',
+    path: '/image-cropper',
+    available: true,
   },
   {
     icon: Palette,
