@@ -53,9 +53,8 @@ const tools: ToolCard[] = [
     icon: Palette,
     title: 'Color Palette Extractor',
     description: 'Extract dominant colors from any image. Get hex codes, RGB values, and ready-to-use color palettes.',
-    path: '#',
-    available: false,
-    badge: 'Coming Soon',
+    path: '/color-palette',
+    available: true,
   },
   {
     icon: Type,
