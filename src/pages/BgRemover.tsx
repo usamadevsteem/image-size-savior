@@ -48,11 +48,15 @@ const BgRemover = () => {
       const formData = new FormData();
       formData.append('image', file.file);
 
-      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
       const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
+      if (!supabaseUrl || !anonKey) {
+        throw new Error('Supabase configuration missing');
+      }
+
       const response = await fetch(
-        `https://${projectId}.supabase.co/functions/v1/remove-bg`,
+        `${supabaseUrl}/functions/v1/remove-bg`,
         {
           method: 'POST',
           headers: {
