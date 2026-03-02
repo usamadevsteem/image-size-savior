@@ -1,17 +1,49 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Upload, Palette, Copy, Check, Sparkles, Zap, Shield, HelpCircle, ArrowRight, Trash2, ImageIcon } from 'lucide-react';
-import { extractColors, type ExtractedColor } from '@/lib/palette';
+import { Upload, Palette, Copy, Check, Plus, Minus, Download, ImageIcon, HelpCircle, ArrowRight, Zap, Shield, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
+
+interface ColorPin {
+  x: number; // percentage 0-100
+  y: number; // percentage 0-100
+  hex: string;
+  rgb: [number, number, number];
+}
 
 const PaletteExtractor = () => {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageName, setImageName] = useState('');
-  const [colors, setColors] = useState<ExtractedColor[]>([]);
-  const [colorCount, setColorCount] = useState(6);
+  const [pins, setPins] = useState<ColorPin[]>([]);
+  const [selectedPin, setSelectedPin] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [maxPins, setMaxPins] = useState(5);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Draw image to hidden canvas for pixel sampling
+  const drawToCanvas = useCallback((img: HTMLImageElement) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0);
+  }, []);
+
+  const getColorAt = useCallback((xPct: number, yPct: number): { hex: string; rgb: [number, number, number] } | null => {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const ctx = canvas.getContext('2d')!;
+    const x = Math.round((xPct / 100) * (canvas.width - 1));
+    const y = Math.round((yPct / 100) * (canvas.height - 1));
+    const pixel = ctx.getImageData(x, y, 1, 1).data;
+    const r = pixel[0], g = pixel[1], b = pixel[2];
+    const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+    return { hex, rgb: [r, g, b] };
+  }, []);
 
   const handleFile = useCallback((file: File) => {
     const valid = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
@@ -23,82 +55,153 @@ const PaletteExtractor = () => {
     const url = URL.createObjectURL(file);
     setImageUrl(url);
     setImageName(file.name);
-    setColors([]);
+    setPins([]);
+    setSelectedPin(null);
 
-    // Extract colors
     const img = new Image();
     img.onload = () => {
-      const result = extractColors(img, colorCount);
-      setColors(result);
+      imgRef.current = img;
+      drawToCanvas(img);
+      // Auto-place initial pins
+      autoPlacePins(img, maxPins);
     };
     img.src = url;
-  }, [imageUrl, colorCount]);
+  }, [imageUrl, maxPins, drawToCanvas]);
 
-  const reExtract = useCallback((count: number) => {
-    setColorCount(count);
-    if (!imageUrl) return;
-    const img = new Image();
-    img.onload = () => {
-      const result = extractColors(img, count);
-      setColors(result);
+  const autoPlacePins = useCallback((img: HTMLImageElement, count: number) => {
+    // Wait for canvas to be ready
+    setTimeout(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d')!;
+      const newPins: ColorPin[] = [];
+      // Distribute pins in a grid-like pattern
+      const cols = Math.ceil(Math.sqrt(count));
+      const rows = Math.ceil(count / cols);
+      for (let i = 0; i < count; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const xPct = ((col + 1) / (cols + 1)) * 100;
+        const yPct = ((row + 1) / (rows + 1)) * 100;
+        const x = Math.round((xPct / 100) * (canvas.width - 1));
+        const y = Math.round((yPct / 100) * (canvas.height - 1));
+        const pixel = ctx.getImageData(x, y, 1, 1).data;
+        const hex = '#' + [pixel[0], pixel[1], pixel[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+        newPins.push({ x: xPct, y: yPct, hex, rgb: [pixel[0], pixel[1], pixel[2]] });
+      }
+      setPins(newPins);
+    }, 50);
+  }, []);
+
+  const handleImageClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    const color = getColorAt(xPct, yPct);
+    if (!color) return;
+
+    if (pins.length < maxPins) {
+      setPins(prev => [...prev, { x: xPct, y: yPct, ...color }]);
+      setSelectedPin(pins.length);
+    } else {
+      // Replace selected or last pin
+      const idx = selectedPin !== null ? selectedPin : pins.length - 1;
+      setPins(prev => prev.map((p, i) => i === idx ? { x: xPct, y: yPct, ...color } : p));
+    }
+  }, [pins, maxPins, selectedPin, getColorAt]);
+
+  const handlePinDrag = useCallback((idx: number, e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    setSelectedPin(idx);
+    const container = containerRef.current;
+    if (!container) return;
+
+    const onMove = (moveE: MouseEvent) => {
+      const rect = container.getBoundingClientRect();
+      const xPct = Math.max(0, Math.min(100, ((moveE.clientX - rect.left) / rect.width) * 100));
+      const yPct = Math.max(0, Math.min(100, ((moveE.clientY - rect.top) / rect.height) * 100));
+      const color = getColorAt(xPct, yPct);
+      if (!color) return;
+      setPins(prev => prev.map((p, i) => i === idx ? { x: xPct, y: yPct, ...color } : p));
     };
-    img.src = imageUrl;
-  }, [imageUrl]);
 
-  const copyColor = (color: ExtractedColor, idx: number, format: 'hex' | 'rgb') => {
-    const text = format === 'hex' ? color.hex : `rgb(${color.rgb.join(', ')})`;
-    navigator.clipboard.writeText(text);
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  }, [getColorAt]);
+
+  const addPin = () => {
+    if (!imageUrl || pins.length >= 10) return;
+    setMaxPins(prev => Math.min(prev + 1, 10));
+    // Add a pin at center
+    const color = getColorAt(50, 50);
+    if (color) {
+      setPins(prev => [...prev, { x: 50, y: 50, ...color }]);
+    }
+  };
+
+  const removePin = () => {
+    if (pins.length <= 1) return;
+    setMaxPins(prev => Math.max(prev - 1, 1));
+    setPins(prev => {
+      const newPins = [...prev];
+      if (selectedPin !== null && selectedPin < newPins.length) {
+        newPins.splice(selectedPin, 1);
+        setSelectedPin(null);
+      } else {
+        newPins.pop();
+      }
+      return newPins;
+    });
+  };
+
+  const copyColor = (hex: string, idx: number) => {
+    navigator.clipboard.writeText(hex.toUpperCase());
     setCopiedIdx(idx);
-    toast.success(`Copied ${text}`);
+    toast.success(`Copied ${hex.toUpperCase()}`);
     setTimeout(() => setCopiedIdx(null), 1500);
   };
 
-  const clearImage = () => {
-    if (imageUrl) URL.revokeObjectURL(imageUrl);
-    setImageUrl(null);
-    setImageName('');
-    setColors([]);
+  const exportPalette = () => {
+    const css = pins.map((c, i) => `  --color-${i + 1}: ${c.hex};`).join('\n');
+    navigator.clipboard.writeText(`:root {\n${css}\n}`);
+    toast.success('Palette copied as CSS variables!');
   };
 
-  const copyAllAsCSS = () => {
-    const css = colors.map((c, i) => `  --color-${i + 1}: ${c.hex};`).join('\n');
-    navigator.clipboard.writeText(`:root {\n${css}\n}`);
-    toast.success('Copied CSS variables');
+  const getLuminance = (r: number, g: number, b: number) => {
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
+      <canvas ref={canvasRef} className="hidden" />
       <main className="flex-1">
         {/* Hero */}
         <section className="container max-w-5xl mx-auto px-4 pt-16 pb-10 text-center">
           <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-6 border border-primary/20">
-            <Palette className="inline w-3 h-3 mr-1 -mt-0.5" /> Instant • Accurate • Free
+            <Palette className="inline w-3 h-3 mr-1 -mt-0.5" /> Click to Pick • Drag to Move
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-tight">
-            Extract <span className="text-gradient">Color Palette</span> <br className="hidden sm:block" />
+            Pick <span className="text-gradient">Colors</span> <br className="hidden sm:block" />
             from any image
           </h1>
           <p className="mt-5 text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Upload an image and instantly extract its dominant colors. Get hex codes, RGB values, and CSS-ready palettes.
+            Click anywhere on your image to pick colors. Drag pins to explore. Export your palette instantly.
           </p>
         </section>
 
         {/* Tool */}
-        <section className="container max-w-5xl mx-auto px-4 pb-12 space-y-6">
-          {imageUrl && (
-            <div className="flex justify-end">
-              <button onClick={clearImage} className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors">
-                <Trash2 className="w-4 h-4" /> Clear
-              </button>
-            </div>
-          )}
-
-          {/* Drop Zone */}
-          {!imageUrl && (
+        <section className="container max-w-6xl mx-auto px-4 pb-12">
+          {!imageUrl ? (
+            /* Drop Zone */
             <div
-              className={`relative border-2 border-dashed rounded-lg p-12 text-center transition-all duration-300 cursor-pointer
-                ${isDragging ? 'border-primary glow-primary' : 'border-border hover:border-muted-foreground'}`}
+              className={`relative border-2 border-dashed rounded-2xl p-16 text-center transition-all duration-300 cursor-pointer max-w-2xl mx-auto
+                ${isDragging ? 'border-primary bg-primary/5' : 'border-border hover:border-muted-foreground'}`}
               onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
               onDragLeave={() => setIsDragging(false)}
               onDrop={e => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); }}
@@ -107,85 +210,159 @@ const PaletteExtractor = () => {
               <input id="palette-file-input" type="file" accept=".png,.jpg,.jpeg,.webp" className="hidden" onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])} />
               <div className="flex flex-col items-center gap-4">
                 <div className="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center">
-                  <Palette className="w-8 h-8 text-primary-foreground" />
+                  <ImageIcon className="w-8 h-8 text-primary-foreground" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-foreground">Drop an image here or click to upload</p>
+                  <p className="text-lg font-semibold text-foreground">Drop an image here or click to browse</p>
                   <p className="text-sm text-muted-foreground mt-1">Supports PNG, JPG, WebP</p>
                 </div>
               </div>
             </div>
-          )}
-
-          {/* Results */}
-          {imageUrl && (
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Image Preview */}
-              <div className="rounded-xl bg-card border border-border overflow-hidden">
-                <div className="aspect-square bg-muted flex items-center justify-center">
-                  <img src={imageUrl} alt={imageName} className="w-full h-full object-contain" />
+          ) : (
+            /* Picker UI */
+            <div className="grid lg:grid-cols-[340px_1fr] gap-6">
+              {/* Left Panel */}
+              <div className="space-y-6">
+                {/* Picked palettes label + slider */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-3">Picked palettes</h3>
+                  <input
+                    type="range"
+                    min={1}
+                    max={10}
+                    value={pins.length}
+                    onChange={(e) => {
+                      const newCount = Number(e.target.value);
+                      if (newCount > pins.length) {
+                        // Add pins
+                        const toAdd = newCount - pins.length;
+                        const newPins = [...pins];
+                        for (let i = 0; i < toAdd; i++) {
+                          const xPct = 20 + Math.random() * 60;
+                          const yPct = 20 + Math.random() * 60;
+                          const color = getColorAt(xPct, yPct);
+                          if (color) newPins.push({ x: xPct, y: yPct, ...color });
+                        }
+                        setPins(newPins);
+                        setMaxPins(newCount);
+                      } else {
+                        setPins(prev => prev.slice(0, newCount));
+                        setMaxPins(newCount);
+                      }
+                    }}
+                    className="w-full accent-primary"
+                  />
                 </div>
-                <div className="p-3 flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-muted-foreground" />
-                  <p className="text-sm text-foreground truncate">{imageName}</p>
+
+                {/* Palette bar */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-3">Palette</h3>
+                  <div className="flex items-center gap-2">
+                    <div className="flex flex-1 h-14 rounded-xl overflow-hidden border border-border">
+                      {pins.map((pin, i) => (
+                        <button
+                          key={i}
+                          className={`relative flex-1 transition-all ${selectedPin === i ? 'ring-2 ring-foreground ring-inset' : ''}`}
+                          style={{ backgroundColor: pin.hex }}
+                          onClick={() => { setSelectedPin(i); copyColor(pin.hex, i); }}
+                          title={pin.hex.toUpperCase()}
+                        >
+                          {selectedPin === i && (
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <div className={`w-3 h-3 rounded-full border-2 ${getLuminance(...pin.rgb) > 0.5 ? 'border-foreground' : 'border-background'}`} />
+                            </div>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <button
+                        onClick={addPin}
+                        disabled={pins.length >= 10}
+                        className="w-8 h-6 rounded-md border border-border bg-card text-foreground flex items-center justify-center hover:bg-secondary/20 disabled:opacity-30 transition-colors"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={removePin}
+                        disabled={pins.length <= 1}
+                        className="w-8 h-6 rounded-md border border-border bg-card text-foreground flex items-center justify-center hover:bg-secondary/20 disabled:opacity-30 transition-colors"
+                      >
+                        <Minus className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Color details */}
+                {selectedPin !== null && pins[selectedPin] && (
+                  <div className="p-4 rounded-xl bg-card border border-border space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg border border-border" style={{ backgroundColor: pins[selectedPin].hex }} />
+                      <div>
+                        <p className="font-mono font-bold text-foreground text-sm">{pins[selectedPin].hex.toUpperCase()}</p>
+                        <p className="font-mono text-xs text-muted-foreground">rgb({pins[selectedPin].rgb.join(', ')})</p>
+                      </div>
+                      <button
+                        onClick={() => copyColor(pins[selectedPin].hex, selectedPin)}
+                        className="ml-auto p-2 rounded-lg hover:bg-secondary/20 transition-colors"
+                      >
+                        {copiedIdx === selectedPin ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4 text-muted-foreground" />}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Browse + Export */}
+                <div className="space-y-3">
+                  <button
+                    onClick={() => document.getElementById('palette-file-input')?.click()}
+                    className="w-full py-3 rounded-xl bg-card border border-border text-foreground font-semibold text-sm hover:bg-secondary/10 transition-colors flex items-center justify-center gap-2"
+                  >
+                    Browse image <ImageIcon className="w-4 h-4" />
+                  </button>
+                  <input id="palette-file-input" type="file" accept=".png,.jpg,.jpeg,.webp" className="hidden" onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])} />
+
+                  {pins.length > 0 && (
+                    <button
+                      onClick={exportPalette}
+                      className="w-full py-3 rounded-xl gradient-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all flex items-center justify-center gap-2"
+                    >
+                      Export palette <Download className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
 
-              {/* Palette */}
-              <div className="space-y-4">
-                {/* Color count selector */}
-                <div className="flex items-center gap-3">
-                  <span className="text-sm text-muted-foreground font-medium">Colors:</span>
-                  {[4, 6, 8, 10].map(n => (
-                    <button
-                      key={n}
-                      onClick={() => reExtract(n)}
-                      className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors
-                        ${colorCount === n ? 'gradient-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'}`}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Color swatches */}
-                <div className="grid grid-cols-2 gap-3">
-                  {colors.map((color, i) => (
-                    <div key={i} className="rounded-xl bg-card border border-border overflow-hidden hover:border-primary/30 transition-colors">
-                      <div className="h-20 w-full" style={{ backgroundColor: color.hex }} />
-                      <div className="p-3 space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-mono font-bold text-foreground">{color.hex.toUpperCase()}</span>
-                          <button onClick={() => copyColor(color, i, 'hex')} className="p-1 rounded hover:bg-secondary transition-colors">
-                            {copiedIdx === i ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5 text-muted-foreground" />}
-                          </button>
-                        </div>
-                        <button
-                          onClick={() => copyColor(color, i + 100, 'rgb')}
-                          className="text-xs text-muted-foreground hover:text-foreground font-mono transition-colors"
-                        >
-                          rgb({color.rgb.join(', ')})
-                        </button>
-                        <div className="flex items-center gap-2 mt-1">
-                          <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-                            <div className="h-full rounded-full" style={{ width: `${color.percentage}%`, backgroundColor: color.hex }} />
-                          </div>
-                          <span className="text-xs text-muted-foreground">{color.percentage}%</span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Export */}
-                {colors.length > 0 && (
-                  <button
-                    onClick={copyAllAsCSS}
-                    className="w-full py-3 rounded-xl gradient-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all glow-primary"
+              {/* Right Panel - Image with pins */}
+              <div
+                ref={containerRef}
+                className="relative rounded-2xl overflow-hidden border border-border cursor-crosshair bg-muted/20"
+                onClick={handleImageClick}
+              >
+                <img
+                  src={imageUrl}
+                  alt={imageName}
+                  className="w-full h-auto block"
+                  draggable={false}
+                />
+                {/* Color pins */}
+                {pins.map((pin, i) => (
+                  <div
+                    key={i}
+                    className={`absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing z-10 group`}
+                    style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                    onMouseDown={(e) => handlePinDrag(i, e)}
+                    onClick={(e) => { e.stopPropagation(); setSelectedPin(i); }}
                   >
-                    Copy as CSS Variables
-                  </button>
-                )}
+                    <div
+                      className={`w-full h-full rounded-full border-[3px] transition-all
+                        ${selectedPin === i ? 'scale-125 border-white shadow-lg shadow-black/30' : 'border-white/80 shadow-md shadow-black/20'}
+                        ${getLuminance(...pin.rgb) > 0.8 ? 'border-foreground/50' : 'border-white/90'}`}
+                      style={{ backgroundColor: pin.hex }}
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           )}
@@ -193,12 +370,12 @@ const PaletteExtractor = () => {
 
         {/* Features */}
         <section className="container max-w-5xl mx-auto px-4 py-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-10">Why Use Our Palette Extractor?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-10">Why Use Our Color Picker?</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Zap, title: 'Instant Extraction', desc: 'Colors are extracted in milliseconds using advanced k-means clustering right in your browser.' },
+              { icon: Zap, title: 'Click to Pick', desc: 'Click anywhere on your image to instantly pick that exact color. Drag pins to explore.' },
               { icon: Shield, title: '100% Private', desc: 'Your images never leave your device. All processing happens locally in the browser.' },
-              { icon: Sparkles, title: 'Designer-Ready', desc: 'Get hex codes, RGB values, and one-click copy as CSS variables for your projects.' },
+              { icon: Sparkles, title: 'Export Ready', desc: 'Copy individual colors or export the entire palette as CSS variables with one click.' },
             ].map(item => (
               <div key={item.title} className="p-5 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors">
                 <item.icon className="w-8 h-8 text-primary mb-3" />
@@ -217,11 +394,10 @@ const PaletteExtractor = () => {
           </h2>
           <div className="space-y-4">
             {[
-              { q: 'How does color extraction work?', a: 'We use k-means clustering algorithm to group similar pixel colors together and find the most dominant colors in your image.' },
-              { q: 'How many colors can I extract?', a: 'You can extract 4, 6, 8, or 10 dominant colors from any image. Choose the count that works best for your needs.' },
-              { q: 'What formats are supported?', a: 'You can upload PNG, JPG/JPEG, and WebP images for color extraction.' },
+              { q: 'How do I pick colors?', a: 'Upload an image and click anywhere on it to place a color pin. You can drag pins around to pick different colors.' },
+              { q: 'How many colors can I pick?', a: 'You can pick between 1 and 10 colors. Use the slider or +/- buttons to adjust.' },
+              { q: 'Can I export the palette?', a: 'Yes! Click "Export palette" to copy all colors as CSS custom properties, or click individual swatches to copy hex values.' },
               { q: 'Is my image uploaded anywhere?', a: 'No. Everything runs 100% in your browser. Your image never leaves your device.' },
-              { q: 'Can I use the extracted colors in my project?', a: 'Yes! Copy individual hex/RGB values or export the entire palette as CSS custom properties with one click.' },
             ].map((item, i) => (
               <details key={i} className="group p-5 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors cursor-pointer">
                 <summary className="font-semibold text-foreground flex items-center justify-between list-none">
