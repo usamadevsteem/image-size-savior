@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -54,6 +54,13 @@ const tools: ToolCard[] = [
     title: 'Color Palette Extractor',
     description: 'Extract dominant colors from any image. Get hex codes, RGB values, and ready-to-use color palettes.',
     path: '/color-palette',
+    available: true,
+  },
+  {
+    icon: FileText,
+    title: 'PDF Compressor',
+    description: 'Compress PDF files to reduce size while maintaining quality. Multiple compression levels available.',
+    path: '/pdf-compress',
     available: true,
   },
   {
