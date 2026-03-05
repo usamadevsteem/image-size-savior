@@ -48,7 +48,7 @@ function getSettingsForLevel(level: CompressionLevel): { quality: number; scaleF
  * Render a PDF page to canvas and return JPEG bytes.
  */
 async function renderPageToJpeg(
-  page: pdfjsLib.PDFPageProxy,
+  page: any,
   quality: number,
   scaleFactor: number
 ): Promise<Uint8Array> {
@@ -138,7 +138,7 @@ export async function compressPdf(
   });
   onProgress(95);
 
-  const blob = new Blob([(savedBytes as Uint8Array).buffer as ArrayBuffer], { type: 'application/pdf' });
+  const blob = new Blob([new Uint8Array(savedBytes as any)], { type: 'application/pdf' });
   
   onProgress(100);
 
