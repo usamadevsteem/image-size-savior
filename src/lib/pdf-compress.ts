@@ -1,8 +1,9 @@
 import { PDFDocument } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
+import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
-// Set worker source
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.mjs`;
+// Use local worker from node_modules
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 export type CompressionLevel = 'extreme' | 'recommended' | 'less';
 
@@ -38,32 +39,36 @@ export function getReduction(original: number, compressed: number): number {
 
 function getSettingsForLevel(level: CompressionLevel): { quality: number; scaleFactor: number } {
   switch (level) {
-    case 'extreme': return { quality: 0.25, scaleFactor: 0.6 };
-    case 'recommended': return { quality: 0.5, scaleFactor: 0.85 };
-    case 'less': return { quality: 0.75, scaleFactor: 1.0 };
+    case 'extreme': return { quality: 0.2, scaleFactor: 0.5 };
+    case 'recommended': return { quality: 0.4, scaleFactor: 0.75 };
+    case 'less': return { quality: 0.65, scaleFactor: 0.9 };
   }
 }
 
 /**
- * Render a PDF page to a canvas and return JPEG bytes.
+ * Render a PDF page to canvas and return JPEG bytes.
  */
 async function renderPageToJpeg(
   page: pdfjsLib.PDFPageProxy,
   quality: number,
   scaleFactor: number
 ): Promise<Uint8Array> {
-  const viewport = page.getViewport({ scale: scaleFactor * 1.5 }); // 1.5 for decent DPI
+  const viewport = page.getViewport({ scale: scaleFactor * 1.5 });
   const canvas = document.createElement('canvas');
-  canvas.width = viewport.width;
-  canvas.height = viewport.height;
+  canvas.width = Math.floor(viewport.width);
+  canvas.height = Math.floor(viewport.height);
   const ctx = canvas.getContext('2d')!;
+
+  // White background (JPEG doesn't support transparency)
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   await page.render({ canvasContext: ctx, viewport }).promise;
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     canvas.toBlob(
       (blob) => {
-        if (!blob) { resolve(new Uint8Array()); return; }
+        if (!blob) { reject(new Error('Canvas toBlob failed')); return; }
         blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab)));
       },
       'image/jpeg',
@@ -84,7 +89,11 @@ export async function compressPdf(
   const { quality, scaleFactor } = getSettingsForLevel(level);
 
   // Load with pdf.js for rendering
-  const pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+  const loadingTask = pdfjsLib.getDocument({ 
+    data: new Uint8Array(arrayBuffer),
+    useSystemFonts: true,
+  });
+  const pdfDoc = await loadingTask.promise;
   const pageCount = pdfDoc.numPages;
   onProgress(15);
 
@@ -94,11 +103,11 @@ export async function compressPdf(
   for (let i = 1; i <= pageCount; i++) {
     const page = await pdfDoc.getPage(i);
     const viewport = page.getViewport({ scale: 1.0 });
-    const pageWidth = viewport.width * 0.75; // Convert to points (pdf.js uses 96 DPI, PDF uses 72)
+    // pdf.js viewport is in CSS pixels (96 DPI), PDF points are 72 DPI
+    const pageWidth = viewport.width * 0.75;
     const pageHeight = viewport.height * 0.75;
 
     const jpegBytes = await renderPageToJpeg(page, quality, scaleFactor);
-    if (jpegBytes.length === 0) continue;
 
     const jpegImage = await newDoc.embedJpg(jpegBytes);
     const newPage = newDoc.addPage([pageWidth, pageHeight]);
@@ -108,6 +117,9 @@ export async function compressPdf(
       width: pageWidth,
       height: pageHeight,
     });
+
+    // Clean up page resources
+    page.cleanup();
 
     const progress = 15 + Math.round((i / pageCount) * 75);
     onProgress(progress);
@@ -128,13 +140,10 @@ export async function compressPdf(
   onProgress(95);
 
   const blob = new Blob([(savedBytes as Uint8Array).buffer as ArrayBuffer], { type: 'application/pdf' });
-
-  // If compressed is larger than original, return original
-  if (blob.size >= file.size) {
-    onProgress(100);
-    return { blob: file, size: file.size, pages: pageCount };
-  }
-
+  
   onProgress(100);
+
+  // Always return compressed version - the JPEG re-rendering approach
+  // should always produce smaller files for image-heavy PDFs
   return { blob, size: blob.size, pages: pageCount };
 }
