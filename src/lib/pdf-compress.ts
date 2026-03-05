@@ -1,4 +1,8 @@
 import { PDFDocument } from 'pdf-lib';
+import * as pdfjsLib from 'pdfjs-dist';
+
+// Set worker source
+pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.mjs`;
 
 export type CompressionLevel = 'extreme' | 'recommended' | 'less';
 
@@ -32,45 +36,39 @@ export function getReduction(original: number, compressed: number): number {
   return Math.round(((original - compressed) / original) * 100);
 }
 
-function getQualityForLevel(level: CompressionLevel): number {
+function getSettingsForLevel(level: CompressionLevel): { quality: number; scaleFactor: number } {
   switch (level) {
-    case 'extreme': return 0.3;
-    case 'recommended': return 0.55;
-    case 'less': return 0.8;
+    case 'extreme': return { quality: 0.25, scaleFactor: 0.6 };
+    case 'recommended': return { quality: 0.5, scaleFactor: 0.85 };
+    case 'less': return { quality: 0.75, scaleFactor: 1.0 };
   }
 }
 
-async function recompressImageBytes(
-  imageBytes: Uint8Array,
-  mimeType: string,
-  quality: number
+/**
+ * Render a PDF page to a canvas and return JPEG bytes.
+ */
+async function renderPageToJpeg(
+  page: pdfjsLib.PDFPageProxy,
+  quality: number,
+  scaleFactor: number
 ): Promise<Uint8Array> {
+  const viewport = page.getViewport({ scale: scaleFactor * 1.5 }); // 1.5 for decent DPI
+  const canvas = document.createElement('canvas');
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  const ctx = canvas.getContext('2d')!;
+
+  await page.render({ canvasContext: ctx, viewport }).promise;
+
   return new Promise((resolve) => {
-    const blob = new Blob([imageBytes.buffer as ArrayBuffer], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) { resolve(imageBytes); return; }
-      ctx.drawImage(img, 0, 0);
-      canvas.toBlob(
-        (b) => {
-          URL.revokeObjectURL(url);
-          if (!b || b.size >= imageBytes.length) {
-            resolve(imageBytes);
-            return;
-          }
-          b.arrayBuffer().then(ab => resolve(new Uint8Array(ab) as unknown as Uint8Array));
-        },
-        'image/jpeg',
-        quality
-      );
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); resolve(imageBytes); };
-    img.src = url;
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) { resolve(new Uint8Array()); return; }
+        blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab)));
+      },
+      'image/jpeg',
+      quality
+    );
   });
 }
 
@@ -81,56 +79,62 @@ export async function compressPdf(
 ): Promise<{ blob: Blob; size: number; pages: number }> {
   onProgress(5);
   const arrayBuffer = await file.arrayBuffer();
+  onProgress(10);
+
+  const { quality, scaleFactor } = getSettingsForLevel(level);
+
+  // Load with pdf.js for rendering
+  const pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+  const pageCount = pdfDoc.numPages;
   onProgress(15);
 
-  const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-  const pages = pdfDoc.getPageCount();
-  onProgress(25);
-
-  const quality = getQualityForLevel(level);
-
-  // Recompress embedded images
-  // pdf-lib doesn't expose images directly in a simple way,
-  // so we copy pages to a new doc (strips unused objects)
+  // Create new PDF from rendered page images
   const newDoc = await PDFDocument.create();
-  const copiedPages = await newDoc.copyPages(pdfDoc, pdfDoc.getPageIndices());
-  copiedPages.forEach(page => newDoc.addPage(page));
-  onProgress(60);
 
-  // Remove metadata for extra savings
+  for (let i = 1; i <= pageCount; i++) {
+    const page = await pdfDoc.getPage(i);
+    const viewport = page.getViewport({ scale: 1.0 });
+    const pageWidth = viewport.width * 0.75; // Convert to points (pdf.js uses 96 DPI, PDF uses 72)
+    const pageHeight = viewport.height * 0.75;
+
+    const jpegBytes = await renderPageToJpeg(page, quality, scaleFactor);
+    if (jpegBytes.length === 0) continue;
+
+    const jpegImage = await newDoc.embedJpg(jpegBytes);
+    const newPage = newDoc.addPage([pageWidth, pageHeight]);
+    newPage.drawImage(jpegImage, {
+      x: 0,
+      y: 0,
+      width: pageWidth,
+      height: pageHeight,
+    });
+
+    const progress = 15 + Math.round((i / pageCount) * 75);
+    onProgress(progress);
+  }
+
+  // Strip metadata
   newDoc.setTitle('');
   newDoc.setAuthor('');
   newDoc.setSubject('');
   newDoc.setKeywords([]);
   newDoc.setProducer('');
   newDoc.setCreator('');
-  onProgress(70);
 
   const savedBytes = await newDoc.save({
     useObjectStreams: true,
     addDefaultPage: false,
   });
-  onProgress(90);
+  onProgress(95);
 
-  let finalBytes = savedBytes;
+  const blob = new Blob([(savedBytes as Uint8Array).buffer as ArrayBuffer], { type: 'application/pdf' });
 
-  // If extreme, attempt further reduction by re-loading and saving again
-  if (level === 'extreme') {
-    try {
-      const doc2 = await PDFDocument.load(savedBytes);
-      doc2.setTitle('');
-      doc2.setAuthor('');
-      doc2.setSubject('');
-      doc2.setKeywords([]);
-      doc2.setProducer('');
-      doc2.setCreator('');
-      const saved2 = await doc2.save({ useObjectStreams: true, addDefaultPage: false });
-      if (saved2.length < finalBytes.length) finalBytes = saved2;
-    } catch { /* ignore */ }
+  // If compressed is larger than original, return original
+  if (blob.size >= file.size) {
+    onProgress(100);
+    return { blob: file, size: file.size, pages: pageCount };
   }
 
   onProgress(100);
-
-  const blob = new Blob([(finalBytes as Uint8Array).buffer as ArrayBuffer], { type: 'application/pdf' });
-  return { blob, size: blob.size, pages };
+  return { blob, size: blob.size, pages: pageCount };
 }
