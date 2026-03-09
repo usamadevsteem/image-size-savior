@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Download, Trash2, X, CheckCircle, XCircle, Loader2, ImageIcon, Package } from 'lucide-react';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import { supabase } from '@/integrations/supabase/client';
 
 interface ImageEntry {
   id: string;
@@ -91,9 +92,12 @@ const BulkDownloader: React.FC = () => {
         setImages([...updated]);
 
         try {
-          const res = await fetch(entry.url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const blob = await res.blob();
+          const { data, error } = await supabase.functions.invoke('proxy-image', {
+            body: { url: entry.url },
+          });
+          if (error) throw new Error(error.message);
+          // data is already a Blob when response is binary
+          const blob = data instanceof Blob ? data : new Blob([data]);
           entry.blob = blob;
           entry.preview = URL.createObjectURL(blob);
           entry.status = 'done';
