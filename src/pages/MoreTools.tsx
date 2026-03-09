@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -61,6 +61,13 @@ const tools: ToolCard[] = [
     title: 'PDF Compressor',
     description: 'Compress PDF files to reduce size while maintaining quality. Multiple compression levels available.',
     path: '/pdf-compress',
+    available: true,
+  },
+  {
+    icon: Package,
+    title: 'Bulk Image Downloader',
+    description: 'Download images in bulk from a list of URLs. Preview, validate, and save all as a ZIP file instantly.',
+    path: '/bulk-downloader',
     available: true,
   },
   {
