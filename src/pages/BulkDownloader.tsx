@@ -92,8 +92,13 @@ const BulkDownloader: React.FC = () => {
         setImages([...updated]);
 
         try {
-          const res = await fetch(entry.url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const { data, error } = await supabase.functions.invoke('proxy-image', {
+            body: { url: entry.url },
+          });
+          if (error) throw new Error(error.message);
+          // data is already a Blob when response is binary
+          const blob = data instanceof Blob ? data : new Blob([data]);
+          if (!blob || blob.size === 0) throw new Error('Empty response');
           const blob = await res.blob();
           entry.blob = blob;
           entry.preview = URL.createObjectURL(blob);
