@@ -92,12 +92,20 @@ const BulkDownloader: React.FC = () => {
         setImages([...updated]);
 
         try {
-          const { data, error } = await supabase.functions.invoke('proxy-image', {
-            body: { url: entry.url },
-          });
-          if (error) throw new Error(error.message);
-          // data is already a Blob when response is binary
-          const blob = data instanceof Blob ? data : new Blob([data]);
+          const response = await fetch(
+            `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/proxy-image`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+                'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+              },
+              body: JSON.stringify({ url: entry.url }),
+            }
+          );
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const blob = await response.blob();
           entry.blob = blob;
           entry.preview = URL.createObjectURL(blob);
           entry.status = 'done';
