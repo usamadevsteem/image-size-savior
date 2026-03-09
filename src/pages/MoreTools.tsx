@@ -64,6 +64,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Package,
+    title: 'Bulk Image Downloader',
+    description: 'Download images in bulk from a list of URLs. Preview, validate, and save all as a ZIP file instantly.',
+    path: '/bulk-downloader',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',

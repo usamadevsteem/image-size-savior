@@ -34,6 +34,7 @@ const App = () => (
           <Route path="/image-cropper" element={<CropperPage />} />
           <Route path="/color-palette" element={<PaletteExtractor />} />
           <Route path="/pdf-compress" element={<PdfCompress />} />
+          <Route path="/bulk-downloader" element={<BulkDownloader />} />
           <Route path="/more-tools" element={<MoreTools />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
