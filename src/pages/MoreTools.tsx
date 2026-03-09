@@ -71,6 +71,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Linkedin,
+    title: 'LinkedIn Text Formatter',
+    description: 'Format LinkedIn posts with bold, italic, script & stylish Unicode fonts. Copy and paste ready-to-use text.',
+    path: '/linkedin-formatter',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',
