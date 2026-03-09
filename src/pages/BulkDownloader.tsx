@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Download, Trash2, X, CheckCircle, XCircle, Loader2, ImageIcon, Package } from 'lucide-react';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
+import { supabase } from '@/integrations/supabase/client';
 
 interface ImageEntry {
   id: string;
