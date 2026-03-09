@@ -15,6 +15,7 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import PdfCompress from "./pages/PdfCompress";
 import BulkDownloader from "./pages/BulkDownloader";
+import LinkedInFormatter from "./pages/LinkedInFormatter";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/color-palette" element={<PaletteExtractor />} />
           <Route path="/pdf-compress" element={<PdfCompress />} />
           <Route path="/bulk-downloader" element={<BulkDownloader />} />
+          <Route path="/linkedin-formatter" element={<LinkedInFormatter />} />
           <Route path="/more-tools" element={<MoreTools />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

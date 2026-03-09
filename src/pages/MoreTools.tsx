@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -68,6 +68,13 @@ const tools: ToolCard[] = [
     title: 'Bulk Image Downloader',
     description: 'Download images in bulk from a list of URLs. Preview, validate, and save all as a ZIP file instantly.',
     path: '/bulk-downloader',
+    available: true,
+  },
+  {
+    icon: Linkedin,
+    title: 'LinkedIn Text Formatter',
+    description: 'Format LinkedIn posts with bold, italic, script & stylish Unicode fonts. Copy and paste ready-to-use text.',
+    path: '/linkedin-formatter',
     available: true,
   },
   {
