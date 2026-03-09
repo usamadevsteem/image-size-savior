@@ -15,6 +15,7 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import PdfCompress from "./pages/PdfCompress";
 import BulkDownloader from "./pages/BulkDownloader";
+import LinkedInFormatter from "./pages/LinkedInFormatter";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
