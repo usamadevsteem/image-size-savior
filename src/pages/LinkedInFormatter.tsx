@@ -1,18 +1,121 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import FormattingToolbar from '@/components/linkedin/FormattingToolbar';
+import LinkedInPreview from '@/components/linkedin/LinkedInPreview';
 import { fontStyles, toBulletList, toNumberedList, toChecklist } from '@/lib/unicode-fonts';
-import { Copy, Check, User, ThumbsUp, MessageSquare, Repeat2, Send, List, ListOrdered, CheckSquare, Type, Sparkles } from 'lucide-react';
+import { Copy, Check, List, ListOrdered, CheckSquare, Type, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 
 const LINKEDIN_CHAR_LIMIT = 3000;
 
+// Build quick maps for inline formatting
+const BOLD_MAP: Record<string, string> = {};
+const ITALIC_MAP: Record<string, string> = {};
+const boldStyle = fontStyles.find(s => s.name === 'Bold Sans')!;
+const italicStyle = fontStyles.find(s => s.name === 'Italic Sans')!;
+
 const LinkedInFormatter = () => {
   const [text, setText] = useState('');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [history, setHistory] = useState<string[]>(['']);
+  const [historyIdx, setHistoryIdx] = useState(0);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { toast } = useToast();
+
+  const pushHistory = useCallback((newText: string) => {
+    setHistory(prev => {
+      const sliced = prev.slice(0, historyIdx + 1);
+      return [...sliced, newText];
+    });
+    setHistoryIdx(prev => prev + 1);
+    setText(newText);
+  }, [historyIdx]);
+
+  const handleUndo = useCallback(() => {
+    if (historyIdx > 0) {
+      const newIdx = historyIdx - 1;
+      setHistoryIdx(newIdx);
+      setText(history[newIdx]);
+    }
+  }, [historyIdx, history]);
+
+  const handleRedo = useCallback(() => {
+    if (historyIdx < history.length - 1) {
+      const newIdx = historyIdx + 1;
+      setHistoryIdx(newIdx);
+      setText(history[newIdx]);
+    }
+  }, [historyIdx, history]);
+
+  const handleTextChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    pushHistory(e.target.value);
+  }, [pushHistory]);
+
+  const handleFormat = useCallback((type: string) => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const selected = text.slice(start, end);
+
+    let formatted: string;
+
+    if (type === 'bullet') {
+      formatted = toBulletList(selected || text);
+      if (!selected) {
+        pushHistory(formatted);
+        return;
+      }
+    } else if (type === 'numbered') {
+      formatted = toNumberedList(selected || text);
+      if (!selected) {
+        pushHistory(formatted);
+        return;
+      }
+    } else if (type === 'checklist') {
+      formatted = toChecklist(selected || text);
+      if (!selected) {
+        pushHistory(formatted);
+        return;
+      }
+    } else if (!selected) {
+      toast({ title: 'Please select text to format' });
+      return;
+    } else {
+      switch (type) {
+        case 'bold':
+          formatted = boldStyle.convert(selected);
+          break;
+        case 'italic':
+          formatted = italicStyle.convert(selected);
+          break;
+        case 'underline': {
+          const ulStyle = fontStyles.find(s => s.name === 'Underline')!;
+          formatted = ulStyle.convert(selected);
+          break;
+        }
+        case 'strikethrough': {
+          const stStyle = fontStyles.find(s => s.name === 'Strikethrough')!;
+          formatted = stStyle.convert(selected);
+          break;
+        }
+        default:
+          return;
+      }
+    }
+
+    const newText = text.slice(0, start) + formatted + text.slice(end);
+    pushHistory(newText);
+
+    // Restore cursor position
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(start, start + formatted.length);
+    });
+  }, [text, pushHistory, toast]);
 
   const handleCopy = useCallback(async (value: string, index: number) => {
     try {
@@ -25,194 +128,177 @@ const LinkedInFormatter = () => {
     }
   }, [toast]);
 
+  const charCount = text.length;
+  const isOverLimit = charCount > LINKEDIN_CHAR_LIMIT;
+
   const listFormats = [
     { name: 'Bullet List', icon: List, convert: toBulletList },
     { name: 'Numbered List', icon: ListOrdered, convert: toNumberedList },
     { name: 'Checklist', icon: CheckSquare, convert: toChecklist },
   ];
 
-  const charCount = text.length;
-  const isOverLimit = charCount > LINKEDIN_CHAR_LIMIT;
-  const previewText = text.length > 200 ? text.slice(0, 200) + '...' : text;
-
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <main className="flex-1">
         {/* Hero */}
-        <section className="container max-w-5xl mx-auto px-4 pt-16 pb-8 text-center">
-          <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-6 border border-primary/20">
+        <section className="container max-w-6xl mx-auto px-4 pt-12 pb-6 text-center">
+          <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4 border border-primary/20">
             <Sparkles className="inline w-3 h-3 mr-1 -mt-0.5" /> Free LinkedIn Formatter
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-foreground tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight leading-tight">
             LinkedIn Text <span className="text-gradient">Formatter</span>
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Format LinkedIn posts with bold, italic & stylish fonts. Generate Unicode text that works on LinkedIn — 100% free, no sign-up.
+          <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
+            Select text and apply bold, italic, underline & more. Format LinkedIn posts with Unicode — 100% free.
           </p>
         </section>
 
-        {/* Main Tool */}
-        <section className="container max-w-6xl mx-auto px-4 pb-12">
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Input + Preview Column */}
-            <div className="space-y-6">
-              {/* Text Input */}
-              <div className="rounded-2xl bg-card border border-border p-6">
-                <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-                    <Type className="w-5 h-5 text-primary" /> Your Text
-                  </h2>
-                  <span className={`text-xs font-mono font-semibold ${isOverLimit ? 'text-destructive' : 'text-muted-foreground'}`}>
-                    {charCount} / {LINKEDIN_CHAR_LIMIT}
-                  </span>
-                </div>
-                <Textarea
+        {/* Main Editor + Preview */}
+        <section className="container max-w-6xl mx-auto px-4 pb-8">
+          <div className="grid lg:grid-cols-2 gap-0 rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+            {/* Editor Side */}
+            <div className="flex flex-col border-r border-border">
+              <FormattingToolbar
+                onFormat={handleFormat}
+                onUndo={handleUndo}
+                onRedo={handleRedo}
+                canUndo={historyIdx > 0}
+                canRedo={historyIdx < history.length - 1}
+              />
+              <div className="relative flex-1">
+                <textarea
+                  ref={textareaRef}
                   value={text}
-                  onChange={e => setText(e.target.value)}
-                  placeholder="Write or paste your LinkedIn post here..."
-                  className="min-h-[180px] resize-y text-base bg-background border-border"
+                  onChange={handleTextChange}
+                  placeholder="Write or paste your LinkedIn post here...
+
+Select text and use the toolbar buttons to format it with bold, italic, underline, or strikethrough."
+                  className="w-full h-full min-h-[350px] p-5 text-sm text-foreground bg-transparent border-none outline-none resize-none placeholder:text-muted-foreground/60 leading-relaxed"
                 />
-                {text && (
-                  <Button variant="ghost" size="sm" className="mt-2 text-muted-foreground" onClick={() => setText('')}>
-                    Clear All
+              </div>
+              {/* Bottom Bar */}
+              <div className="flex items-center justify-between px-4 py-3 border-t border-border bg-muted/20">
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5 text-primary border-primary/30 hover:bg-primary/10"
+                    onClick={() => handleCopy(text, -1)}
+                    disabled={!text}
+                  >
+                    {copiedIndex === -1 ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedIndex === -1 ? 'Copied!' : 'Copy text'}
                   </Button>
-                )}
-              </div>
-
-              {/* LinkedIn Preview */}
-              <div className="rounded-2xl bg-card border border-border p-6">
-                <h2 className="text-lg font-bold text-foreground mb-4">LinkedIn Preview</h2>
-                <div className="rounded-xl bg-background border border-border p-4">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-                      <User className="w-5 h-5 text-muted-foreground" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-foreground text-sm">Your Name</div>
-                      <div className="text-xs text-muted-foreground">LinkedIn Post • 12h</div>
-                    </div>
-                  </div>
-                  <div className="text-sm text-foreground whitespace-pre-wrap leading-relaxed min-h-[60px]">
-                    {previewText || <span className="text-muted-foreground italic">Your formatted text will appear here...</span>}
-                    {text.length > 200 && (
-                      <span className="text-primary font-semibold cursor-pointer ml-1">...see more</span>
-                    )}
-                  </div>
-                  <div className="border-t border-border mt-4 pt-3 flex items-center justify-between text-muted-foreground">
-                    <button className="flex items-center gap-1.5 text-xs hover:text-primary transition-colors"><ThumbsUp className="w-4 h-4" /> Like</button>
-                    <button className="flex items-center gap-1.5 text-xs hover:text-primary transition-colors"><MessageSquare className="w-4 h-4" /> Comment</button>
-                    <button className="flex items-center gap-1.5 text-xs hover:text-primary transition-colors"><Repeat2 className="w-4 h-4" /> Repost</button>
-                    <button className="flex items-center gap-1.5 text-xs hover:text-primary transition-colors"><Send className="w-4 h-4" /> Send</button>
-                  </div>
+                  {text && (
+                    <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => pushHistory('')}>
+                      Clear
+                    </Button>
+                  )}
                 </div>
+                <span className={`text-xs font-mono font-semibold ${isOverLimit ? 'text-destructive' : 'text-muted-foreground'}`}>
+                  {charCount} / {LINKEDIN_CHAR_LIMIT}
+                </span>
               </div>
-
-              {/* List Generators */}
-              {text && text.includes('\n') && (
-                <div className="rounded-2xl bg-card border border-border p-6">
-                  <h2 className="text-lg font-bold text-foreground mb-4">List Generators</h2>
-                  <div className="space-y-4">
-                    {listFormats.map((fmt, idx) => {
-                      const result = fmt.convert(text);
-                      const copyIdx = 1000 + idx;
-                      return (
-                        <div key={fmt.name} className="rounded-xl bg-background border border-border p-4">
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-                              <fmt.icon className="w-4 h-4 text-primary" /> {fmt.name}
-                            </span>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => handleCopy(result, copyIdx)}
-                              className="gap-1.5"
-                            >
-                              {copiedIndex === copyIdx ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                              {copiedIndex === copyIdx ? 'Copied!' : 'Copy'}
-                            </Button>
-                          </div>
-                          <pre className="text-sm text-foreground whitespace-pre-wrap font-sans">{result}</pre>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </div>
 
-            {/* Formatted Styles Column */}
-            <div className="space-y-4">
-              <h2 className="text-lg font-bold text-foreground">Formatted Styles</h2>
-              {text ? (
-                fontStyles.map((style, idx) => {
-                  const result = style.convert(text);
-                  return (
-                    <div key={style.name} className="rounded-xl bg-card border border-border p-4 hover:border-primary/30 transition-colors">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-primary">{style.name}</span>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleCopy(result, idx)}
-                          className="gap-1.5"
-                        >
-                          {copiedIndex === idx ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                          {copiedIndex === idx ? 'Copied!' : 'Copy'}
-                        </Button>
-                      </div>
-                      <p className="text-sm text-foreground whitespace-pre-wrap break-all leading-relaxed">{result}</p>
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="rounded-xl bg-card border border-border border-dashed p-12 text-center">
-                  <Type className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
-                  <p className="text-muted-foreground text-sm">Type or paste text to see formatted styles</p>
-                </div>
-              )}
-            </div>
+            {/* Preview Side */}
+            <LinkedInPreview text={text} />
           </div>
         </section>
+
+        {/* Formatted Styles Grid */}
+        <section className="container max-w-6xl mx-auto px-4 pb-12">
+          <h2 className="text-xl font-bold text-foreground mb-4">All Formatted Styles</h2>
+          {text ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {fontStyles.map((style, idx) => {
+                const result = style.convert(text);
+                return (
+                  <div key={style.name} className="rounded-xl bg-card border border-border p-4 hover:border-primary/30 transition-colors group">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary">{style.name}</span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleCopy(result, idx)}
+                        className="h-7 px-2 opacity-60 group-hover:opacity-100 gap-1"
+                      >
+                        {copiedIndex === idx ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <span className="text-xs">{copiedIndex === idx ? 'Copied!' : 'Copy'}</span>
+                      </Button>
+                    </div>
+                    <p className="text-sm text-foreground whitespace-pre-wrap break-all leading-relaxed line-clamp-3">{result}</p>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-xl bg-card border border-border border-dashed p-12 text-center">
+              <Type className="w-10 h-10 text-muted-foreground mx-auto mb-3 opacity-40" />
+              <p className="text-muted-foreground text-sm">Type or paste text to see formatted styles</p>
+            </div>
+          )}
+        </section>
+
+        {/* List Generators */}
+        {text && text.includes('\n') && (
+          <section className="container max-w-6xl mx-auto px-4 pb-12">
+            <h2 className="text-xl font-bold text-foreground mb-4">List Generators</h2>
+            <div className="grid sm:grid-cols-3 gap-3">
+              {listFormats.map((fmt, idx) => {
+                const result = fmt.convert(text);
+                const copyIdx = 1000 + idx;
+                return (
+                  <div key={fmt.name} className="rounded-xl bg-card border border-border p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-semibold text-foreground flex items-center gap-2">
+                        <fmt.icon className="w-4 h-4 text-primary" /> {fmt.name}
+                      </span>
+                      <Button variant="ghost" size="sm" onClick={() => handleCopy(result, copyIdx)} className="h-7 px-2 gap-1">
+                        {copiedIndex === copyIdx ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                        <span className="text-xs">{copiedIndex === copyIdx ? 'Copied!' : 'Copy'}</span>
+                      </Button>
+                    </div>
+                    <pre className="text-sm text-foreground whitespace-pre-wrap font-sans line-clamp-5">{result}</pre>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* SEO Content */}
         <section className="container max-w-4xl mx-auto px-4 pb-20">
           <div className="rounded-2xl bg-card border border-border p-8 md:p-12">
             <h2 className="text-3xl font-extrabold text-foreground mb-8">How to Use the LinkedIn Text Formatter</h2>
-
             <div className="space-y-6 text-foreground">
               <div>
                 <h3 className="text-xl font-bold mb-2">Step 1: Enter Your LinkedIn Text</h3>
-                <p className="text-muted-foreground leading-relaxed">Paste or type the content of your LinkedIn post into the input box above. The tool accepts up to 3,000 characters — the maximum allowed by LinkedIn.</p>
+                <p className="text-muted-foreground leading-relaxed">Paste or type the content of your LinkedIn post into the editor. The tool accepts up to 3,000 characters.</p>
               </div>
               <div>
-                <h3 className="text-xl font-bold mb-2">Step 2: Choose a Formatting Style</h3>
-                <p className="text-muted-foreground leading-relaxed">The tool automatically generates multiple formatted styles including bold, italic, script, double-struck, and more. Each style uses special Unicode characters that LinkedIn renders natively.</p>
+                <h3 className="text-xl font-bold mb-2">Step 2: Select & Format</h3>
+                <p className="text-muted-foreground leading-relaxed">Select any text and click the Bold, Italic, Underline, or Strikethrough buttons in the toolbar to apply Unicode formatting inline.</p>
               </div>
               <div>
                 <h3 className="text-xl font-bold mb-2">Step 3: Copy the Styled Text</h3>
-                <p className="text-muted-foreground leading-relaxed">Click the "Copy" button next to the formatting style you want. You'll see a confirmation that the text was copied to your clipboard.</p>
+                <p className="text-muted-foreground leading-relaxed">Click "Copy text" to copy your entire formatted post, or copy individual styles from the grid below.</p>
               </div>
               <div>
                 <h3 className="text-xl font-bold mb-2">Step 4: Paste into LinkedIn</h3>
-                <p className="text-muted-foreground leading-relaxed">Paste the copied text directly into your LinkedIn post editor. The formatted characters will display exactly as shown in the preview.</p>
-              </div>
-              <div>
-                <h3 className="text-xl font-bold mb-2">Step 5: Publish Your Post</h3>
-                <p className="text-muted-foreground leading-relaxed">Your LinkedIn post will now display formatted text that stands out in the feed, attracting more attention and engagement.</p>
+                <p className="text-muted-foreground leading-relaxed">Paste the copied text directly into your LinkedIn post editor. The formatted characters will display exactly as shown.</p>
               </div>
             </div>
-
             <div className="mt-10 pt-8 border-t border-border">
               <h2 className="text-2xl font-extrabold text-foreground mb-4">Why Use Formatted Text on LinkedIn?</h2>
               <p className="text-muted-foreground leading-relaxed">
-                LinkedIn's native editor doesn't support rich text formatting like bold or italic in regular posts. By using Unicode characters, you can make your posts visually stand out, increase readability, and boost engagement. Studies show that formatted posts receive up to 40% more impressions compared to plain text posts. Bold headlines, bullet points, and styled fonts help readers scan your content faster and stop scrolling — giving your message the attention it deserves.
+                LinkedIn's native editor doesn't support rich text formatting like bold or italic in regular posts. By using Unicode characters, you can make your posts visually stand out, increase readability, and boost engagement. Studies show that formatted posts receive up to 40% more impressions compared to plain text posts.
               </p>
             </div>
           </div>
         </section>
 
-        {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
