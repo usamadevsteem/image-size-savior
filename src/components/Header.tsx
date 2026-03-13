@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Zap, Menu, X } from 'lucide-react';
+import { Zap, Menu, X, Search } from 'lucide-react';
 
 const navLinks = [
   { label: 'Home', path: '/' },
