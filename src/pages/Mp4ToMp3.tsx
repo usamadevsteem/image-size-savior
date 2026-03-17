@@ -267,12 +267,12 @@ const Mp4ToMp3 = () => {
                 {/* Done */}
                 {status === 'done' && converted && (
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-sm font-medium text-green-600">
+                    <div className="flex items-center gap-2 text-sm font-medium text-primary">
                       <CheckCircle className="w-4 h-4" /> Conversion complete!
                     </div>
                     <div className="flex items-center gap-4 p-4 rounded-xl bg-muted/30 border border-border">
-                      <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center shrink-0">
-                        <Music className="w-6 h-6 text-green-600" />
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <Music className="w-6 h-6 text-primary" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold text-foreground truncate">{converted.name}</p>
