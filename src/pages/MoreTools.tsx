@@ -78,6 +78,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Music,
+    title: 'MP4 to MP3 Converter',
+    description: 'Convert MP4 videos to high-quality MP3 audio instantly. Choose bitrate, 100% browser-based, no uploads.',
+    path: '/mp4-to-mp3',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',

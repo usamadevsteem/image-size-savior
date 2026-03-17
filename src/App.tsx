@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Converter from "./pages/Converter";
@@ -16,36 +17,40 @@ import Terms from "./pages/Terms";
 import PdfCompress from "./pages/PdfCompress";
 import BulkDownloader from "./pages/BulkDownloader";
 import LinkedInFormatter from "./pages/LinkedInFormatter";
+import Mp4ToMp3 from "./pages/Mp4ToMp3";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/converter" element={<Converter />} />
-          <Route path="/background-remover" element={<BgRemover />} />
-          <Route path="/image-resizer" element={<Resizer />} />
-          <Route path="/image-cropper" element={<CropperPage />} />
-          <Route path="/color-palette" element={<PaletteExtractor />} />
-          <Route path="/pdf-compress" element={<PdfCompress />} />
-          <Route path="/bulk-downloader" element={<BulkDownloader />} />
-          <Route path="/linkedin-formatter" element={<LinkedInFormatter />} />
-          <Route path="/more-tools" element={<MoreTools />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/converter" element={<Converter />} />
+            <Route path="/background-remover" element={<BgRemover />} />
+            <Route path="/image-resizer" element={<Resizer />} />
+            <Route path="/image-cropper" element={<CropperPage />} />
+            <Route path="/color-palette" element={<PaletteExtractor />} />
+            <Route path="/pdf-compress" element={<PdfCompress />} />
+            <Route path="/bulk-downloader" element={<BulkDownloader />} />
+            <Route path="/linkedin-formatter" element={<LinkedInFormatter />} />
+            <Route path="/mp4-to-mp3" element={<Mp4ToMp3 />} />
+            <Route path="/more-tools" element={<MoreTools />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;
