@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -75,6 +75,13 @@ const tools: ToolCard[] = [
     title: 'LinkedIn Text Formatter',
     description: 'Format LinkedIn posts with bold, italic, script & stylish Unicode fonts. Copy and paste ready-to-use text.',
     path: '/linkedin-formatter',
+    available: true,
+  },
+  {
+    icon: Music,
+    title: 'MP4 to MP3 Converter',
+    description: 'Convert MP4 videos to high-quality MP3 audio instantly. Choose bitrate, 100% browser-based, no uploads.',
+    path: '/mp4-to-mp3',
     available: true,
   },
   {

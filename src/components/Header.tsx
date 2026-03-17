@@ -29,6 +29,7 @@ const searchableItems: SearchItem[] = [
   { label: 'PDF Compressor', path: '/pdf-compress', icon: FileText, category: 'Tools', keywords: ['pdf', 'compress', 'reduce', 'document'] },
   { label: 'Bulk Image Downloader', path: '/bulk-downloader', icon: Package, category: 'Tools', keywords: ['download', 'bulk', 'url', 'zip', 'batch'] },
   { label: 'LinkedIn Text Formatter', path: '/linkedin-formatter', icon: Linkedin, category: 'Tools', keywords: ['linkedin', 'text', 'format', 'bold', 'italic', 'unicode', 'post', 'font'] },
+  { label: 'MP4 to MP3 Converter', path: '/mp4-to-mp3', icon: Minimize2, category: 'Tools', keywords: ['mp4', 'mp3', 'video', 'audio', 'convert', 'music', 'extract'] },
   // Pages
   { label: 'All Tools', path: '/more-tools', icon: LayoutGrid, category: 'Pages', keywords: ['all', 'tools', 'directory', 'list', 'more'] },
   { label: 'About Us', path: '/about', icon: Info, category: 'Pages', keywords: ['about', 'who', 'team', 'company', 'info'] },
