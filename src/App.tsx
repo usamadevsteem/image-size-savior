@@ -18,6 +18,7 @@ import PdfCompress from "./pages/PdfCompress";
 import BulkDownloader from "./pages/BulkDownloader";
 import LinkedInFormatter from "./pages/LinkedInFormatter";
 import Mp4ToMp3 from "./pages/Mp4ToMp3";
+import WatermarkRemover from "./pages/WatermarkRemover";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
