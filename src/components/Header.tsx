@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Zap, Menu, X, Search, Minimize2, RefreshCw, ImageOff, Ratio, Scissors, Palette, FileText, Package, Linkedin, Info, Shield, ScrollText, LayoutGrid } from 'lucide-react';
+import { Zap, Menu, X, Search, Minimize2, RefreshCw, ImageOff, Ratio, Scissors, Palette, FileText, Package, Linkedin, Info, Shield, ScrollText, LayoutGrid, Wand2 } from 'lucide-react';
 
 const navLinks = [
   { label: 'Home', path: '/' },
