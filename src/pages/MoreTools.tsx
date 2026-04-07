@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2 } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -82,6 +82,13 @@ const tools: ToolCard[] = [
     title: 'MP4 to MP3 Converter',
     description: 'Convert MP4 videos to high-quality MP3 audio instantly. Choose bitrate, 100% browser-based, no uploads.',
     path: '/mp4-to-mp3',
+    available: true,
+  },
+  {
+    icon: Wand2,
+    title: 'Watermark Remover',
+    description: 'AI-powered watermark removal from images and videos. Smart background reconstruction with before/after preview.',
+    path: '/watermark-remover',
     available: true,
   },
   {

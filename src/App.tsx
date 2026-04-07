@@ -18,6 +18,7 @@ import PdfCompress from "./pages/PdfCompress";
 import BulkDownloader from "./pages/BulkDownloader";
 import LinkedInFormatter from "./pages/LinkedInFormatter";
 import Mp4ToMp3 from "./pages/Mp4ToMp3";
+import WatermarkRemover from "./pages/WatermarkRemover";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ const App = () => (
             <Route path="/bulk-downloader" element={<BulkDownloader />} />
             <Route path="/linkedin-formatter" element={<LinkedInFormatter />} />
             <Route path="/mp4-to-mp3" element={<Mp4ToMp3 />} />
+            <Route path="/watermark-remover" element={<WatermarkRemover />} />
             <Route path="/more-tools" element={<MoreTools />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
