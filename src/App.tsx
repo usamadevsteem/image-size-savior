@@ -42,6 +42,7 @@ const App = () => (
             <Route path="/bulk-downloader" element={<BulkDownloader />} />
             <Route path="/linkedin-formatter" element={<LinkedInFormatter />} />
             <Route path="/mp4-to-mp3" element={<Mp4ToMp3 />} />
+            <Route path="/watermark-remover" element={<WatermarkRemover />} />
             <Route path="/more-tools" element={<MoreTools />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />

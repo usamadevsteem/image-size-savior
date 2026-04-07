@@ -85,6 +85,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Wand2,
+    title: 'Watermark Remover',
+    description: 'AI-powered watermark removal from images and videos. Smart background reconstruction with before/after preview.',
+    path: '/watermark-remover',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',
