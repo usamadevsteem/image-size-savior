@@ -77,7 +77,7 @@ function isFullyMapped(text: string, revMap: Record<string, string>): boolean {
 }
 
 function removeDiacritics(text: string, combiningChar: string): string {
-  return text.replaceAll(combiningChar, '');
+  return text.split(combiningChar).join('');
 }
 
 function hasDiacritics(text: string, combiningChar: string): boolean {
