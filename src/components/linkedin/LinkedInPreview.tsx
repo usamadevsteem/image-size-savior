@@ -46,12 +46,10 @@ const LinkedInPreview: React.FC<LinkedInPreviewProps> = ({ text }) => {
           <div className="p-4">
             {/* Profile */}
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center flex-shrink-0">
-                <User className="w-6 h-6 text-primary" />
-              </div>
+              <img src={profileImg} alt="Usama Arshad" className="w-12 h-12 rounded-full object-cover flex-shrink-0" />
               <div className="min-w-0">
-                <div className="font-semibold text-foreground text-sm">Your Name</div>
-                <div className="text-xs text-muted-foreground truncate">Your headline here</div>
+                <div className="font-semibold text-foreground text-sm">Usama Arshad</div>
+                <div className="text-xs text-muted-foreground truncate">SEO Expert</div>
                 <div className="text-xs text-muted-foreground flex items-center gap-1">
                   12h • <Globe className="w-3 h-3" />
                 </div>
