@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { User, ThumbsUp, MessageSquare, Repeat2, Send, Globe, Monitor, Smartphone } from 'lucide-react';
+import { ThumbsUp, MessageSquare, Repeat2, Send, Globe, Monitor, Smartphone } from 'lucide-react';
+import profileImg from '@/assets/profile.png';
 import { Button } from '@/components/ui/button';
 
 interface LinkedInPreviewProps {
