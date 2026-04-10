@@ -142,14 +142,50 @@ export const fontStyles: FontStyle[] = [
   { name: 'Lowercase', convert: (t) => t.toLowerCase() },
 ];
 
+function removeBulletPrefix(line: string): string {
+  return line.replace(/^•\s*/, '');
+}
+
+function removeNumberedPrefix(line: string): string {
+  return line.replace(/^\d+\.\s*/, '');
+}
+
+function removeChecklistPrefix(line: string): string {
+  return line.replace(/^☑\s*/, '');
+}
+
+function isBulletList(text: string): boolean {
+  const lines = text.split('\n').filter(l => l.trim());
+  return lines.length > 0 && lines.every(l => l.trim().startsWith('•'));
+}
+
+function isNumberedList(text: string): boolean {
+  const lines = text.split('\n').filter(l => l.trim());
+  return lines.length > 0 && lines.every(l => /^\d+\.\s/.test(l.trim()));
+}
+
+function isChecklist(text: string): boolean {
+  const lines = text.split('\n').filter(l => l.trim());
+  return lines.length > 0 && lines.every(l => l.trim().startsWith('☑'));
+}
+
 export function toBulletList(text: string): string {
+  if (isBulletList(text)) {
+    return text.split('\n').filter(l => l.trim()).map(l => removeBulletPrefix(l.trim())).join('\n');
+  }
   return text.split('\n').filter(l => l.trim()).map(l => `• ${l.trim()}`).join('\n');
 }
 
 export function toNumberedList(text: string): string {
+  if (isNumberedList(text)) {
+    return text.split('\n').filter(l => l.trim()).map(l => removeNumberedPrefix(l.trim())).join('\n');
+  }
   return text.split('\n').filter(l => l.trim()).map((l, i) => `${i + 1}. ${l.trim()}`).join('\n');
 }
 
 export function toChecklist(text: string): string {
+  if (isChecklist(text)) {
+    return text.split('\n').filter(l => l.trim()).map(l => removeChecklistPrefix(l.trim())).join('\n');
+  }
   return text.split('\n').filter(l => l.trim()).map(l => `☑ ${l.trim()}`).join('\n');
 }
