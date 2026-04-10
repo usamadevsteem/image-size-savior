@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FormattingToolbar from '@/components/linkedin/FormattingToolbar';
 import LinkedInPreview from '@/components/linkedin/LinkedInPreview';
-import { fontStyles, toBulletList, toNumberedList, toChecklist } from '@/lib/unicode-fonts';
+import { fontStyles, toBulletList, toNumberedList, toChecklist, toggleMap, toggleDiacritics, boldSansMap, italicSansMap } from '@/lib/unicode-fonts';
 import { Copy, Check, List, ListOrdered, CheckSquare, Type, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -87,21 +87,17 @@ const LinkedInFormatter = () => {
     } else {
       switch (type) {
         case 'bold':
-          formatted = boldStyle.convert(selected);
+          formatted = toggleMap(selected, boldSansMap);
           break;
         case 'italic':
-          formatted = italicStyle.convert(selected);
+          formatted = toggleMap(selected, italicSansMap);
           break;
-        case 'underline': {
-          const ulStyle = fontStyles.find(s => s.name === 'Underline')!;
-          formatted = ulStyle.convert(selected);
+        case 'underline':
+          formatted = toggleDiacritics(selected, '\u0332');
           break;
-        }
-        case 'strikethrough': {
-          const stStyle = fontStyles.find(s => s.name === 'Strikethrough')!;
-          formatted = stStyle.convert(selected);
+        case 'strikethrough':
+          formatted = toggleDiacritics(selected, '\u0336');
           break;
-        }
         default:
           return;
       }
