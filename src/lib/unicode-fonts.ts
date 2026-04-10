@@ -54,8 +54,49 @@ function buildMap(upper: string, lower: string, digits?: string): Record<string,
   return map;
 }
 
+function reverseMap(map: Record<string, string>): Record<string, string> {
+  const rev: Record<string, string> = {};
+  for (const [k, v] of Object.entries(map)) {
+    rev[v] = k;
+  }
+  return rev;
+}
+
 function applyMap(text: string, map: Record<string, string>): string {
   return splitUnicodeChars(text).map(ch => map[ch] ?? ch).join('');
+}
+
+function isFullyMapped(text: string, revMap: Record<string, string>): boolean {
+  const chars = splitUnicodeChars(text);
+  const alphanumChars = chars.filter(ch => {
+    // Check if it's in the reverse map (already formatted) or is a non-alphanumeric char
+    return revMap[ch] !== undefined;
+  });
+  // If there are mapped chars, consider it formatted
+  return alphanumChars.length > 0;
+}
+
+function removeDiacritics(text: string, combiningChar: string): string {
+  return text.replaceAll(combiningChar, '');
+}
+
+function hasDiacritics(text: string, combiningChar: string): boolean {
+  return text.includes(combiningChar);
+}
+
+export function toggleMap(text: string, map: Record<string, string>): string {
+  const rev = reverseMap(map);
+  if (isFullyMapped(text, rev)) {
+    return applyMap(text, rev);
+  }
+  return applyMap(text, map);
+}
+
+export function toggleDiacritics(text: string, combiningChar: string): string {
+  if (hasDiacritics(text, combiningChar)) {
+    return removeDiacritics(text, combiningChar);
+  }
+  return addDiacritics(text, combiningChar);
 }
 
 function addDiacritics(text: string, combiningChar: string): string {
@@ -79,6 +120,8 @@ const boldItalicSansMap = buildMap(BOLD_ITALIC_SANS_UPPER, BOLD_ITALIC_SANS_LOWE
 const scriptMap = buildMap(SCRIPT_UPPER, SCRIPT_LOWER);
 const doublestruckMap = buildMap(DOUBLESTRUCK_UPPER, DOUBLESTRUCK_LOWER, DOUBLESTRUCK_DIGITS);
 const fullwidthMap = buildMap(FULLWIDTH_UPPER, FULLWIDTH_LOWER, FULLWIDTH_DIGITS);
+
+export { boldSansMap, italicSansMap, boldMap, italicMap, boldItalicMap, boldItalicSansMap, scriptMap, doublestruckMap, fullwidthMap };
 
 export const fontStyles: FontStyle[] = [
   { name: 'Normal Text', convert: (t) => t },
