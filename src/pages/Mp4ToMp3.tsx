@@ -124,8 +124,14 @@ const Mp4ToMp3 = () => {
       const ffmpeg = ffmpegRef.current;
       const { fetchFile } = await import('@ffmpeg/util');
 
-      await ffmpeg.writeFile('input.mp4', await fetchFile(file));
-      await ffmpeg.exec(['-i', 'input.mp4', '-vn', '-ab', bitrate, '-ar', '44100', '-f', 'mp3', 'output.mp3']);
+      const fileData = await fetchFile(file);
+      await ffmpeg.writeFile('input.mp4', fileData);
+      
+      const exitCode = await ffmpeg.exec(['-i', 'input.mp4', '-vn', '-ab', bitrate, '-ar', '44100', '-f', 'mp3', 'output.mp3']);
+      
+      if (exitCode !== 0) {
+        throw new Error('FFmpeg conversion failed with exit code ' + exitCode);
+      }
 
       const data = await ffmpeg.readFile('output.mp3');
       const blob = new Blob([data], { type: 'audio/mpeg' });
@@ -137,10 +143,16 @@ const Mp4ToMp3 = () => {
       setProgress(100);
 
       // Cleanup ffmpeg files
-      await ffmpeg.deleteFile('input.mp4');
-      await ffmpeg.deleteFile('output.mp3');
+      try {
+        await ffmpeg.deleteFile('input.mp4');
+        await ffmpeg.deleteFile('output.mp3');
+      } catch {
+        // ignore cleanup errors
+      }
     } catch (err: any) {
       console.error('Conversion error:', err);
+      // Reset ffmpeg ref so it reloads on next attempt
+      ffmpegRef.current = null;
       setError(err.message || 'Conversion failed. Please try again.');
       setStatus('error');
     }
