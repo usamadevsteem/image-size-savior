@@ -92,21 +92,31 @@ const Mp4ToMp3 = () => {
           setProgress(Math.round(Math.min(p * 100, 100)));
         });
 
-        const baseURL = 'https://unpkg.com/@ffmpeg/core-mt@0.12.6/dist/esm';
+        // Try multi-threaded first, then fall back to single-threaded
+        let loaded = false;
+        
+        // Attempt 1: Multi-threaded (requires SharedArrayBuffer / COOP+COEP)
         try {
+          const mtBaseURL = 'https://unpkg.com/@ffmpeg/core-mt@0.12.6/dist/esm';
           await ffmpeg.load({
-            coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-            wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
-            workerURL: await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, 'text/javascript'),
+            coreURL: await toBlobURL(`${mtBaseURL}/ffmpeg-core.js`, 'text/javascript'),
+            wasmURL: await toBlobURL(`${mtBaseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+            workerURL: await toBlobURL(`${mtBaseURL}/ffmpeg-core.worker.js`, 'text/javascript'),
           });
-        } catch {
-          // Fallback to single-threaded if SharedArrayBuffer is not available
-          const stBaseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+          loaded = true;
+        } catch (e) {
+          console.warn('Multi-threaded FFmpeg failed, trying single-threaded:', e);
+        }
+
+        // Attempt 2: Single-threaded ESM fallback
+        if (!loaded) {
+          const stBaseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
           await ffmpeg.load({
             coreURL: await toBlobURL(`${stBaseURL}/ffmpeg-core.js`, 'text/javascript'),
             wasmURL: await toBlobURL(`${stBaseURL}/ffmpeg-core.wasm`, 'application/wasm'),
           });
         }
+        
         ffmpegRef.current = ffmpeg;
       }
 
@@ -114,8 +124,14 @@ const Mp4ToMp3 = () => {
       const ffmpeg = ffmpegRef.current;
       const { fetchFile } = await import('@ffmpeg/util');
 
-      await ffmpeg.writeFile('input.mp4', await fetchFile(file));
-      await ffmpeg.exec(['-i', 'input.mp4', '-vn', '-ab', bitrate, '-ar', '44100', '-f', 'mp3', 'output.mp3']);
+      const fileData = await fetchFile(file);
+      await ffmpeg.writeFile('input.mp4', fileData);
+      
+      const exitCode = await ffmpeg.exec(['-i', 'input.mp4', '-vn', '-ab', bitrate, '-ar', '44100', '-f', 'mp3', 'output.mp3']);
+      
+      if (exitCode !== 0) {
+        throw new Error('FFmpeg conversion failed with exit code ' + exitCode);
+      }
 
       const data = await ffmpeg.readFile('output.mp3');
       const blob = new Blob([data], { type: 'audio/mpeg' });
@@ -127,10 +143,16 @@ const Mp4ToMp3 = () => {
       setProgress(100);
 
       // Cleanup ffmpeg files
-      await ffmpeg.deleteFile('input.mp4');
-      await ffmpeg.deleteFile('output.mp3');
+      try {
+        await ffmpeg.deleteFile('input.mp4');
+        await ffmpeg.deleteFile('output.mp3');
+      } catch {
+        // ignore cleanup errors
+      }
     } catch (err: any) {
       console.error('Conversion error:', err);
+      // Reset ffmpeg ref so it reloads on next attempt
+      ffmpegRef.current = null;
       setError(err.message || 'Conversion failed. Please try again.');
       setStatus('error');
     }
