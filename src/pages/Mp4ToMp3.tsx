@@ -92,21 +92,31 @@ const Mp4ToMp3 = () => {
           setProgress(Math.round(Math.min(p * 100, 100)));
         });
 
-        const baseURL = 'https://unpkg.com/@ffmpeg/core-mt@0.12.6/dist/esm';
+        // Try multi-threaded first, then fall back to single-threaded
+        let loaded = false;
+        
+        // Attempt 1: Multi-threaded (requires SharedArrayBuffer / COOP+COEP)
         try {
+          const mtBaseURL = 'https://unpkg.com/@ffmpeg/core-mt@0.12.6/dist/esm';
           await ffmpeg.load({
-            coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-            wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
-            workerURL: await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, 'text/javascript'),
+            coreURL: await toBlobURL(`${mtBaseURL}/ffmpeg-core.js`, 'text/javascript'),
+            wasmURL: await toBlobURL(`${mtBaseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+            workerURL: await toBlobURL(`${mtBaseURL}/ffmpeg-core.worker.js`, 'text/javascript'),
           });
-        } catch {
-          // Fallback to single-threaded if SharedArrayBuffer is not available
-          const stBaseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+          loaded = true;
+        } catch (e) {
+          console.warn('Multi-threaded FFmpeg failed, trying single-threaded:', e);
+        }
+
+        // Attempt 2: Single-threaded ESM fallback
+        if (!loaded) {
+          const stBaseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
           await ffmpeg.load({
             coreURL: await toBlobURL(`${stBaseURL}/ffmpeg-core.js`, 'text/javascript'),
             wasmURL: await toBlobURL(`${stBaseURL}/ffmpeg-core.wasm`, 'application/wasm'),
           });
         }
+        
         ffmpegRef.current = ffmpeg;
       }
 
