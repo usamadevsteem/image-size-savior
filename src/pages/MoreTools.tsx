@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2 } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -89,6 +89,13 @@ const tools: ToolCard[] = [
     title: 'Watermark Remover',
     description: 'AI-powered watermark removal from images and videos. Smart background reconstruction with before/after preview.',
     path: '/watermark-remover',
+    available: true,
+  },
+  {
+    icon: Video,
+    title: 'Video Compressor',
+    description: 'Compress MP4, MOV, AVI videos online without losing quality. Adjust resolution and quality — 100% browser-based.',
+    path: '/video-compressor',
     available: true,
   },
   {
