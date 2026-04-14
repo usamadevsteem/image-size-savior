@@ -19,6 +19,7 @@ import BulkDownloader from "./pages/BulkDownloader";
 import LinkedInFormatter from "./pages/LinkedInFormatter";
 import Mp4ToMp3 from "./pages/Mp4ToMp3";
 import WatermarkRemover from "./pages/WatermarkRemover";
+import VideoCompressor from "./pages/VideoCompressor";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/mp4-to-mp3" element={<Mp4ToMp3 />} />
             <Route path="/watermark-remover" element={<WatermarkRemover />} />
             <Route path="/more-tools" element={<MoreTools />} />
+            <Route path="/video-compressor" element={<VideoCompressor />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
