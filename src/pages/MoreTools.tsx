@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -96,6 +96,13 @@ const tools: ToolCard[] = [
     title: 'Video Compressor',
     description: 'Compress MP4, MOV, AVI videos online without losing quality. Adjust resolution and quality — 100% browser-based.',
     path: '/video-compressor',
+    available: true,
+  },
+  {
+    icon: ScanText,
+    title: 'Image to Text (OCR)',
+    description: 'Extract editable text from images instantly. Multi-language OCR for English, Urdu, Hindi, Arabic & more — 100% private.',
+    path: '/image-to-text',
     available: true,
   },
   {
