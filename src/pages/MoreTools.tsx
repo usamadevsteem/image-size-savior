@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -103,6 +103,13 @@ const tools: ToolCard[] = [
     title: 'Image to Text (OCR)',
     description: 'Extract editable text from images instantly. Multi-language OCR for English, Urdu, Hindi, Arabic & more — 100% private.',
     path: '/image-to-text',
+    available: true,
+  },
+  {
+    icon: Camera,
+    title: 'Website Screenshot Generator',
+    description: 'Capture full page screenshots of any website online. Desktop, tablet & mobile views in JPEG, PNG or WebP — free.',
+    path: '/website-screenshot',
     available: true,
   },
   {
