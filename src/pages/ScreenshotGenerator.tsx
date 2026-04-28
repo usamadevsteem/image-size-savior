@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Camera, Download, Loader2, Globe, Zap, Shield, Layers, Smartphone, Code, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Camera, Download, Loader2, Globe, Zap, Shield, Layers, Smartphone, Code, ArrowRight, CheckCircle2, History, Trash2, X } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,19 @@ import { toast } from 'sonner';
 
 const FUNCTIONS_URL = `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/screenshot`;
 
+interface RecentShot {
+  id: string;
+  url: string;
+  dataUrl: string;
+  format: 'jpeg' | 'png' | 'webp';
+  device: 'desktop' | 'tablet' | 'mobile';
+  fullPage: boolean;
+  createdAt: number;
+}
+
+const RECENT_KEY = 'screenshot_recent_v1';
+const MAX_RECENT = 10;
+
 const ScreenshotGenerator: React.FC = () => {
   const [url, setUrl] = useState('');
   const [fullPage, setFullPage] = useState(true);
@@ -21,6 +34,36 @@ const ScreenshotGenerator: React.FC = () => {
   const [device, setDevice] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [loading, setLoading] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [recent, setRecent] = useState<RecentShot[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(RECENT_KEY);
+      if (raw) setRecent(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  const persistRecent = (items: RecentShot[]) => {
+    setRecent(items);
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(items));
+    } catch (e) {
+      // Likely quota exceeded — trim and retry
+      try {
+        const trimmed = items.slice(0, 5);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(trimmed));
+        setRecent(trimmed);
+      } catch {}
+    }
+  };
+
+  const blobToDataUrl = (blob: Blob): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
 
   const dimensionMap = {
     desktop: { width: 1920, height: 1080 },
@@ -62,6 +105,22 @@ const ScreenshotGenerator: React.FC = () => {
       const blob = await res.blob();
       const objUrl = URL.createObjectURL(blob);
       setImageUrl(objUrl);
+
+      // Save to recent gallery (as data URL so it persists)
+      try {
+        const dataUrl = await blobToDataUrl(blob);
+        const shot: RecentShot = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          url: url.trim(),
+          dataUrl,
+          format,
+          device,
+          fullPage,
+          createdAt: Date.now(),
+        };
+        persistRecent([shot, ...recent].slice(0, MAX_RECENT));
+      } catch {}
+
       toast.success('Screenshot generated successfully!');
     } catch (e) {
       toast.error((e as Error).message);
@@ -78,6 +137,34 @@ const ScreenshotGenerator: React.FC = () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+  };
+
+  const downloadRecent = (shot: RecentShot) => {
+    const a = document.createElement('a');
+    a.href = shot.dataUrl;
+    let host = 'screenshot';
+    try { host = new URL(shot.url).hostname.replace(/^www\./, ''); } catch {}
+    a.download = `${host}-${shot.createdAt}.${shot.format}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const removeRecent = (id: string) => {
+    persistRecent(recent.filter((r) => r.id !== id));
+  };
+
+  const clearRecent = () => {
+    persistRecent([]);
+    toast.success('Recent screenshots cleared');
+  };
+
+  const formatTimeAgo = (ts: number) => {
+    const s = Math.floor((Date.now() - ts) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+    return `${Math.floor(s / 86400)}d ago`;
   };
 
   const faqSchema = {
@@ -244,6 +331,76 @@ const ScreenshotGenerator: React.FC = () => {
             )}
           </div>
         </section>
+
+        {/* Recent Screenshots Gallery */}
+        {recent.length > 0 && (
+          <section className="container max-w-5xl mx-auto px-4 pb-4">
+            <div className="bg-card border border-border rounded-2xl p-6 md:p-8 shadow-sm">
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-2">
+                  <History className="w-5 h-5 text-primary" />
+                  <h2 className="text-xl font-bold text-foreground">Recent Screenshots</h2>
+                  <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                    {recent.length}/{MAX_RECENT}
+                  </span>
+                </div>
+                <Button onClick={clearRecent} variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                  <Trash2 className="w-4 h-4" /> Clear all
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Your last {MAX_RECENT} captures are saved in your browser. Click any thumbnail to re-download instantly — no API call needed.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                {recent.map((shot) => {
+                  let host = shot.url;
+                  try { host = new URL(shot.url).hostname.replace(/^www\./, ''); } catch {}
+                  return (
+                    <div
+                      key={shot.id}
+                      className="group relative rounded-lg overflow-hidden border border-border bg-muted/30 hover:border-primary/50 transition-colors"
+                    >
+                      <button
+                        onClick={() => removeRecent(shot.id)}
+                        className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-background/80 backdrop-blur-sm border border-border opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center hover:bg-destructive hover:text-destructive-foreground"
+                        title="Remove from history"
+                        aria-label="Remove screenshot"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => downloadRecent(shot)}
+                        className="block w-full text-left"
+                        title={`Download ${host}`}
+                      >
+                        <div className="aspect-video bg-background overflow-hidden">
+                          <img
+                            src={shot.dataUrl}
+                            alt={`Screenshot of ${host}`}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <div className="p-2.5">
+                          <p className="text-xs font-medium text-foreground truncate" title={shot.url}>{host}</p>
+                          <div className="flex items-center justify-between mt-1">
+                            <span className="text-[10px] text-muted-foreground">{formatTimeAgo(shot.createdAt)}</span>
+                            <span className="text-[10px] uppercase font-semibold text-primary">{shot.format}</span>
+                          </div>
+                        </div>
+                        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center pointer-events-none">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-background/95 backdrop-blur-sm rounded-full p-2 shadow-lg">
+                            <Download className="w-4 h-4 text-primary" />
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Features */}
         <section className="container max-w-5xl mx-auto px-4 py-12">
