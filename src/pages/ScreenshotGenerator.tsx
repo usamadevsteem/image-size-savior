@@ -105,6 +105,22 @@ const ScreenshotGenerator: React.FC = () => {
       const blob = await res.blob();
       const objUrl = URL.createObjectURL(blob);
       setImageUrl(objUrl);
+
+      // Save to recent gallery (as data URL so it persists)
+      try {
+        const dataUrl = await blobToDataUrl(blob);
+        const shot: RecentShot = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          url: url.trim(),
+          dataUrl,
+          format,
+          device,
+          fullPage,
+          createdAt: Date.now(),
+        };
+        persistRecent([shot, ...recent].slice(0, MAX_RECENT));
+      } catch {}
+
       toast.success('Screenshot generated successfully!');
     } catch (e) {
       toast.error((e as Error).message);
@@ -121,6 +137,34 @@ const ScreenshotGenerator: React.FC = () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+  };
+
+  const downloadRecent = (shot: RecentShot) => {
+    const a = document.createElement('a');
+    a.href = shot.dataUrl;
+    let host = 'screenshot';
+    try { host = new URL(shot.url).hostname.replace(/^www\./, ''); } catch {}
+    a.download = `${host}-${shot.createdAt}.${shot.format}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const removeRecent = (id: string) => {
+    persistRecent(recent.filter((r) => r.id !== id));
+  };
+
+  const clearRecent = () => {
+    persistRecent([]);
+    toast.success('Recent screenshots cleared');
+  };
+
+  const formatTimeAgo = (ts: number) => {
+    const s = Math.floor((Date.now() - ts) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+    return `${Math.floor(s / 86400)}d ago`;
   };
 
   const faqSchema = {
