@@ -332,6 +332,76 @@ const ScreenshotGenerator: React.FC = () => {
           </div>
         </section>
 
+        {/* Recent Screenshots Gallery */}
+        {recent.length > 0 && (
+          <section className="container max-w-5xl mx-auto px-4 pb-4">
+            <div className="bg-card border border-border rounded-2xl p-6 md:p-8 shadow-sm">
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-2">
+                  <History className="w-5 h-5 text-primary" />
+                  <h2 className="text-xl font-bold text-foreground">Recent Screenshots</h2>
+                  <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                    {recent.length}/{MAX_RECENT}
+                  </span>
+                </div>
+                <Button onClick={clearRecent} variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                  <Trash2 className="w-4 h-4" /> Clear all
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Your last {MAX_RECENT} captures are saved in your browser. Click any thumbnail to re-download instantly — no API call needed.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                {recent.map((shot) => {
+                  let host = shot.url;
+                  try { host = new URL(shot.url).hostname.replace(/^www\./, ''); } catch {}
+                  return (
+                    <div
+                      key={shot.id}
+                      className="group relative rounded-lg overflow-hidden border border-border bg-muted/30 hover:border-primary/50 transition-colors"
+                    >
+                      <button
+                        onClick={() => removeRecent(shot.id)}
+                        className="absolute top-1.5 right-1.5 z-10 w-6 h-6 rounded-full bg-background/80 backdrop-blur-sm border border-border opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center hover:bg-destructive hover:text-destructive-foreground"
+                        title="Remove from history"
+                        aria-label="Remove screenshot"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => downloadRecent(shot)}
+                        className="block w-full text-left"
+                        title={`Download ${host}`}
+                      >
+                        <div className="aspect-video bg-background overflow-hidden">
+                          <img
+                            src={shot.dataUrl}
+                            alt={`Screenshot of ${host}`}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </div>
+                        <div className="p-2.5">
+                          <p className="text-xs font-medium text-foreground truncate" title={shot.url}>{host}</p>
+                          <div className="flex items-center justify-between mt-1">
+                            <span className="text-[10px] text-muted-foreground">{formatTimeAgo(shot.createdAt)}</span>
+                            <span className="text-[10px] uppercase font-semibold text-primary">{shot.format}</span>
+                          </div>
+                        </div>
+                        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center pointer-events-none">
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-background/95 backdrop-blur-sm rounded-full p-2 shadow-lg">
+                            <Download className="w-4 h-4 text-primary" />
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Features */}
         <section className="container max-w-5xl mx-auto px-4 py-12">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-3">Why Use Our Website Screenshot Tool?</h2>
