@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Camera, Download, Loader2, Globe, Zap, Shield, Layers, Smartphone, Code, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Camera, Download, Loader2, Globe, Zap, Shield, Layers, Smartphone, Code, ArrowRight, CheckCircle2, History, Trash2, X } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
