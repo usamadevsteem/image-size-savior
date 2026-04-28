@@ -14,6 +14,19 @@ import { toast } from 'sonner';
 
 const FUNCTIONS_URL = `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co/functions/v1/screenshot`;
 
+interface RecentShot {
+  id: string;
+  url: string;
+  dataUrl: string;
+  format: 'jpeg' | 'png' | 'webp';
+  device: 'desktop' | 'tablet' | 'mobile';
+  fullPage: boolean;
+  createdAt: number;
+}
+
+const RECENT_KEY = 'screenshot_recent_v1';
+const MAX_RECENT = 10;
+
 const ScreenshotGenerator: React.FC = () => {
   const [url, setUrl] = useState('');
   const [fullPage, setFullPage] = useState(true);
@@ -21,6 +34,36 @@ const ScreenshotGenerator: React.FC = () => {
   const [device, setDevice] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [loading, setLoading] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [recent, setRecent] = useState<RecentShot[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(RECENT_KEY);
+      if (raw) setRecent(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  const persistRecent = (items: RecentShot[]) => {
+    setRecent(items);
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(items));
+    } catch (e) {
+      // Likely quota exceeded — trim and retry
+      try {
+        const trimmed = items.slice(0, 5);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(trimmed));
+        setRecent(trimmed);
+      } catch {}
+    }
+  };
+
+  const blobToDataUrl = (blob: Blob): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
 
   const dimensionMap = {
     desktop: { width: 1920, height: 1080 },
