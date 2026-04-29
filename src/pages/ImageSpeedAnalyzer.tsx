@@ -35,12 +35,13 @@ interface Report {
   images: ImageInfo[];
 }
 
-const formatBytes = (b: number) => {
-  if (!b) return '0 KB';
+const formatBytes = (b?: number) => {
+  if (!b || !Number.isFinite(b)) return '0 KB';
   if (b < 1024) return `${b} B`;
   if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
   return `${(b / 1024 / 1024).toFixed(2)} MB`;
 };
+const safeNum = (n?: number) => (Number.isFinite(n) ? (n as number) : 0);
 
 const gradeColor = (g: string) => {
   switch (g) {
@@ -195,8 +196,8 @@ const ImageSpeedAnalyzer = () => {
                     <div className="flex items-center gap-2 text-muted-foreground text-xs uppercase tracking-wide mb-1">
                       <TrendingDown className="w-3.5 h-3.5" /> Potential Savings
                     </div>
-                    <div className="text-3xl font-bold text-green-600">{report.potentialSavingsPct.toFixed(1)}%</div>
-                    <p className="text-xs text-muted-foreground">≈ {formatBytes(report.totalOriginalSize - report.totalOptimizedSize)}</p>
+                    <div className="text-3xl font-bold text-green-600">{safeNum(report.potentialSavingsPct).toFixed(1)}%</div>
+                    <p className="text-xs text-muted-foreground">≈ {formatBytes(safeNum(report.totalOriginalSize) - safeNum(report.totalOptimizedSize))}</p>
                   </div>
                 </div>
 
@@ -214,7 +215,7 @@ const ImageSpeedAnalyzer = () => {
                       <span>Optimized</span><span className="text-green-600">{formatBytes(report.totalOptimizedSize)}</span>
                     </div>
                     <div className="h-3 rounded-full bg-muted overflow-hidden">
-                      <div className="h-full bg-green-500" style={{ width: `${Math.max(2, (report.totalOptimizedSize / report.totalOriginalSize) * 100)}%` }} />
+                      <div className="h-full bg-green-500" style={{ width: `${safeNum(report.totalOriginalSize) > 0 ? Math.max(2, (safeNum(report.totalOptimizedSize) / safeNum(report.totalOriginalSize)) * 100) : 0}%` }} />
                     </div>
                   </div>
                 </div>
