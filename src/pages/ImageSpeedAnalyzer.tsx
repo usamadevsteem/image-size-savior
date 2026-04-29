@@ -84,6 +84,10 @@ const ImageSpeedAnalyzer = () => {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Analysis failed');
+      if (!data.images || data.images.length === 0) {
+        toast.error(data.error || 'No images found on this page');
+        return;
+      }
       setReport(data);
       toast.success(`Analyzed ${data.totalImages} images`);
     } catch (e) {

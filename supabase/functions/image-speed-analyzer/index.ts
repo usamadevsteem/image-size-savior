@@ -199,7 +199,12 @@ Deno.serve(async (req) => {
 
     const images = extractImages(html, target.toString());
     if (images.length === 0) {
-      return new Response(JSON.stringify({ error: 'No images found on the page', url: target.toString(), images: [] }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({
+        error: 'No images found. The site may block bots or load images via JavaScript (e.g., Facebook, Instagram, Twitter). Try a public site like wikipedia.org, bbc.com, or your own site.',
+        url: target.toString(),
+        images: [],
+        cloudinaryEnabled: !!(CLOUD_NAME && API_KEY && API_SECRET),
+      }), { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
     const analyzed = await processImages(images, Math.min(Math.max(1, maxImages), 25));
