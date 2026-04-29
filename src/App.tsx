@@ -22,6 +22,7 @@ import WatermarkRemover from "./pages/WatermarkRemover";
 import VideoCompressor from "./pages/VideoCompressor";
 import ImageToText from "./pages/ImageToText";
 import ScreenshotGenerator from "./pages/ScreenshotGenerator";
+import ImageSpeedAnalyzer from "./pages/ImageSpeedAnalyzer";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -50,6 +51,7 @@ const App = () => (
             <Route path="/video-compressor" element={<VideoCompressor />} />
             <Route path="/image-to-text" element={<ImageToText />} />
             <Route path="/website-screenshot" element={<ScreenshotGenerator />} />
+            <Route path="/image-speed-analyzer" element={<ImageSpeedAnalyzer />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
