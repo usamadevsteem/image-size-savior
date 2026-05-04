@@ -120,8 +120,20 @@ export async function compressImage(
 
   onProgress(25);
 
-  // Step 2: skip if already under target
+  // Step 2: if already under target, still convert to WebP if requested
   if (actualOriginalSize <= targetBytes) {
+    if (options.convertToWebP && sourceBlob.type !== 'image/webp') {
+      // Convert to WebP even though size is fine
+      const img = await loadImage(objectUrl);
+      URL.revokeObjectURL(objectUrl);
+      onProgress(60);
+      const converted = blobToCanvas(img, options.maxWidth, options.quality, 'image/webp');
+      onProgress(100);
+      if (converted) {
+        return { blob: converted, size: converted.size };
+      }
+      return { blob: sourceBlob, size: actualOriginalSize };
+    }
     URL.revokeObjectURL(objectUrl);
     onProgress(100);
     return { blob: sourceBlob, size: actualOriginalSize };
