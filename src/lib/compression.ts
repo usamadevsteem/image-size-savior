@@ -215,9 +215,11 @@ export async function processQueue(
           onUpdate(current.id, { progress });
         });
 
-        // If the result is not smaller (image was already small), mark as skipped
+        // If the result is not smaller and no format conversion happened, mark as skipped
+        const wasConverted = options.convertToWebP && result.blob.type === 'image/webp';
         const wasAlreadySmall = result.size === (current.originalSize || result.size)
-          && result.size <= options.targetSize * 1024;
+          && result.size <= options.targetSize * 1024
+          && !wasConverted;
 
         if (wasAlreadySmall && current.originalSize > 0) {
           onUpdate(current.id, {
