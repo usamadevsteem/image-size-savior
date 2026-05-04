@@ -18,7 +18,7 @@ const tools: ToolCard[] = [
     icon: Minimize2,
     title: 'Image Compressor',
     description: 'Compress and optimize images in bulk with adjustable quality, max width, and target size — 100% in your browser.',
-    path: '/',
+    path: '/image-compressor',
     available: true,
   },
   {
