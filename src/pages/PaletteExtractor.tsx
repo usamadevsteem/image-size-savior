@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Upload, Palette, Copy, Check, Plus, Minus, Download, ImageIcon, HelpCircle, ArrowRight, Zap, Shield, Sparkles } from 'lucide-react';
@@ -178,6 +179,11 @@ const PaletteExtractor = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Color Palette Extractor – Extract Colors from Image Online Free</title>
+        <meta name="description" content="Extract dominant colors from any image. Get hex codes, RGB values, and ready-to-use color palettes. Free online color palette generator." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/color-palette" />
+      </Helmet>
       <Header />
       <canvas ref={canvasRef} className="hidden" />
       <main className="flex-1">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Users, Target, Shield, Zap } from 'lucide-react';
@@ -6,6 +7,11 @@ import { Users, Target, Shield, Zap } from 'lucide-react';
 const About = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>About ImageSizePro – Free Bulk Image Compression Tool</title>
+        <meta name="description" content="Learn about ImageSizePro, a free bulk image compressor that works 100% in your browser. No uploads, no sign-ups — fast, private image optimization." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/about" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}

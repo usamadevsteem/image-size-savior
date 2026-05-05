@@ -1,10 +1,16 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 const Privacy = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Privacy Policy – ImageSizePro</title>
+        <meta name="description" content="Read ImageSizePro's privacy policy. Your images are processed locally in your browser and never uploaded to any server." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/privacy" />
+      </Helmet>
       <Header />
       <main className="flex-1 container max-w-3xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-extrabold text-foreground tracking-tight mb-2">Privacy Policy</h1>

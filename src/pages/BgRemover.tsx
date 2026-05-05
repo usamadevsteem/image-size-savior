@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Upload, Download, Trash2, Loader2, ImageOff, Sparkles, Shield, Zap, HelpCircle, ArrowRight } from 'lucide-react';
@@ -111,6 +112,11 @@ const BgRemover = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Free AI Background Remover – Remove Image Background Online</title>
+        <meta name="description" content="Remove backgrounds from images instantly with AI. Get clean transparent PNG files in seconds. Free, no sign-up required." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/background-remover" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}

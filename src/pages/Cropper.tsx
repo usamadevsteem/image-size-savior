@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import EasyCrop, { Area, Point } from 'react-easy-crop';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -108,6 +109,11 @@ const CropperPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Image Cropper Online – Crop Photos Free with Aspect Ratios</title>
+        <meta name="description" content="Crop images online with precise controls. Choose aspect ratios or freeform crop. 100% browser-based, free, no sign-up needed." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/image-cropper" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}

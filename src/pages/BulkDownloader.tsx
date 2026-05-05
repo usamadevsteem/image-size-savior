@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -143,6 +144,11 @@ const BulkDownloader: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Bulk Image Downloader – Download Images from URLs in Bulk</title>
+        <meta name="description" content="Download images in bulk from a list of URLs. Preview, validate, and save all as a ZIP file instantly. Free online bulk image downloader." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/bulk-downloader" />
+      </Helmet>
       <Header />
       <main className="flex-1 container max-w-4xl mx-auto px-4 py-10">
         <div className="text-center mb-8">

@@ -1,10 +1,16 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 const Terms = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Terms & Conditions – ImageSizePro</title>
+        <meta name="description" content="Read ImageSizePro's terms and conditions. Free image compression tool with 100% client-side processing." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/terms" />
+      </Helmet>
       <Header />
       <main className="flex-1 container max-w-3xl mx-auto px-4 py-16">
         <h1 className="text-4xl font-extrabold text-foreground tracking-tight mb-2">Terms & Conditions</h1>

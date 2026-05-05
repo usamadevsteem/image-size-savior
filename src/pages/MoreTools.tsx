@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
@@ -132,6 +133,11 @@ const tools: ToolCard[] = [
 const MoreTools = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>All Free Image Tools – Compress, Convert, Resize & More | ImageSizePro</title>
+        <meta name="description" content="Free online image tools: compress, convert, resize, crop, remove backgrounds, extract text, and more. All browser-based, no uploads needed." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/more-tools" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}
