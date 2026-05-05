@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FormattingToolbar from '@/components/linkedin/FormattingToolbar';
@@ -135,6 +136,11 @@ const LinkedInFormatter = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>LinkedIn Text Formatter – Bold, Italic & Unicode Fonts Free</title>
+        <meta name="description" content="Format LinkedIn posts with bold, italic, script and stylish Unicode fonts. Copy and paste ready-to-use formatted text. Free online tool." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/linkedin-formatter" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}

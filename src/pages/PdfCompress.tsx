@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -120,6 +121,11 @@ const PdfCompress: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>PDF Compressor Online – Reduce PDF File Size Free</title>
+        <meta name="description" content="Compress PDF files to reduce size while maintaining quality. Multiple compression levels. 100% browser-based, free, no uploads." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/pdf-compress" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}

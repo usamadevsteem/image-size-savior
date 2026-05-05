@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Upload, Download, Trash2, ArrowRight, CheckCircle, AlertCircle, Loader2, Zap, Shield, Globe, Layers, RefreshCw, FileImage, HelpCircle } from 'lucide-react';
@@ -97,6 +98,11 @@ const Converter = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Image Format Converter – Convert PNG, JPG, WebP, AVIF Online Free</title>
+        <meta name="description" content="Convert images between PNG, JPG, WebP, SVG, GIF, AVIF, TIFF, HEIC formats instantly. 100% browser-based, free, no uploads required." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/converter" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}

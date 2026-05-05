@@ -1,4 +1,5 @@
 import React, { useState, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Upload, Download, Trash2, Loader2, ArrowRight, CheckCircle, AlertCircle, Lock, Unlock, Maximize, Zap, Shield, Sparkles, HelpCircle } from 'lucide-react';
@@ -128,6 +129,11 @@ const Resizer = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>Image Resizer Online – Resize Images to Exact Dimensions Free</title>
+        <meta name="description" content="Resize images to exact dimensions, scale by percentage, or use social media presets. 100% browser-based, free image resizer tool." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app/image-resizer" />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {/* Hero */}
