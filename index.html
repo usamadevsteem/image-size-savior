@@ -18,6 +18,132 @@
     <meta name="twitter:title" content="ImageSizePro – Free Bulk Image Compressor">
     <meta name="twitter:description" content="Compress images below 100KB in bulk for free. 100% client-side, no sign-up needed.">
     <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e471e6ca-014a-4f51-84c0-268675155973/id-preview-f4e234c3--9798c31e-aacd-412a-b7c3-f4356849dafb.lovable.app-1772708891337.png">
+    <script>
+      (() => {
+        const siteUrl = 'https://image-size-pro.lovable.app';
+        const ogImage = 'https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e471e6ca-014a-4f51-84c0-268675155973/id-preview-f4e234c3--9798c31e-aacd-412a-b7c3-f4356849dafb.lovable.app-1772708891337.png';
+        const metadataByPath = {
+          '/': {
+            title: 'ImageSizePro – Free Bulk Image Compressor | Compress Below 100KB',
+            description: 'Compress images below 100KB in bulk for free. Convert JPG, PNG to WebP. 100% client-side — your images never leave your browser. Up to 300 images at once.',
+            canonical: siteUrl,
+          },
+          '/about': {
+            title: 'About ImageSizePro – Free Bulk Image Compression Tool',
+            description: 'Learn about ImageSizePro, a free bulk image compressor that works 100% in your browser. No uploads, no sign-ups — fast, private image optimization.',
+          },
+          '/converter': {
+            title: 'Image Format Converter – Convert PNG, JPG, WebP, AVIF Online Free',
+            description: 'Convert images between PNG, JPG, WebP, SVG, GIF, AVIF, TIFF, HEIC formats instantly. 100% browser-based, free, no uploads required.',
+          },
+          '/background-remover': {
+            title: 'Free AI Background Remover – Remove Image Background Online',
+            description: 'Remove backgrounds from images instantly with AI. Get clean transparent PNG files in seconds. Free, no sign-up required.',
+          },
+          '/image-resizer': {
+            title: 'Image Resizer Online – Resize Images to Exact Dimensions Free',
+            description: 'Resize images to exact dimensions, scale by percentage, or use social media presets. 100% browser-based, free image resizer tool.',
+          },
+          '/image-cropper': {
+            title: 'Image Cropper Online – Crop Photos Free with Aspect Ratios',
+            description: 'Crop images online with precise controls. Choose aspect ratios or freeform crop. 100% browser-based, free, no sign-up needed.',
+          },
+          '/color-palette': {
+            title: 'Color Palette Extractor – Extract Colors from Image Online Free',
+            description: 'Extract dominant colors from any image. Get hex codes, RGB values, and ready-to-use color palettes. Free online color palette generator.',
+          },
+          '/pdf-compress': {
+            title: 'PDF Compressor Online – Reduce PDF File Size Free',
+            description: 'Compress PDF files to reduce size while maintaining quality. Multiple compression levels. 100% browser-based, free, no uploads.',
+          },
+          '/bulk-downloader': {
+            title: 'Bulk Image Downloader – Download Images from URLs in Bulk',
+            description: 'Download images in bulk from a list of URLs. Preview, validate, and save all as a ZIP file instantly. Free online bulk image downloader.',
+          },
+          '/linkedin-formatter': {
+            title: 'LinkedIn Text Formatter – Bold, Italic & Unicode Fonts Free',
+            description: 'Format LinkedIn posts with bold, italic, script and stylish Unicode fonts. Copy and paste ready-to-use formatted text. Free online tool.',
+          },
+          '/mp4-to-mp3': {
+            title: 'MP4 to MP3 Converter – Free Online Video to Audio Tool',
+            description: 'Convert MP4 to MP3 online for free. Fast, secure, and high-quality audio extraction. No registration required.',
+          },
+          '/watermark-remover': {
+            title: 'AI Watermark Remover – Remove Watermarks from Images & Videos Free',
+            description: 'Remove watermarks from images and videos using AI. Free online tool with smart background reconstruction. No signup required.',
+          },
+          '/more-tools': {
+            title: 'All Free Image Tools – Compress, Convert, Resize & More | ImageSizePro',
+            description: 'Free online image tools: compress, convert, resize, crop, remove backgrounds, extract text, and more. All browser-based, no uploads needed.',
+          },
+          '/video-compressor': {
+            title: 'Video Compressor Online – Reduce Video Size Free',
+            description: 'Compress video files online without losing quality. Reduce MP4, MOV, AVI size for free. Fast, secure, 100% browser-based video compressor.',
+          },
+          '/image-to-text': {
+            title: 'Image to Text Converter – Free OCR Tool Online',
+            description: 'Extract text from images instantly using our free OCR tool powered by OCR.Space API. Supports English, Urdu, Arabic, Hindi & more.',
+          },
+          '/website-screenshot': {
+            title: 'Website Screenshot Online — Free Full Page Capture Tool',
+            description: 'Take a screenshot of any website online for free. Capture full page screenshots in JPEG, PNG or WebP. Fast, accurate, no signup.',
+          },
+          '/image-speed-analyzer': {
+            title: 'Image Speed Analyzer – Analyze & Optimize Website Images for Faster Load Speed',
+            description: 'Analyze your website images, reduce load time, and improve performance with our free Image Speed Analyzer tool powered by Cloudinary.',
+          },
+          '/image-compressor': {
+            title: 'Image Compressor – Compress Images Below 100KB | ImageSizePro',
+            description: 'Free online image compressor. Compress JPG, PNG, WebP images below 100KB in bulk. 100% browser-based, no uploads. Perfect for WordPress optimization.',
+          },
+          '/privacy': {
+            title: 'Privacy Policy – ImageSizePro',
+            description: 'Read ImageSizePro\'s privacy policy. Your images are processed locally in your browser and never uploaded to any server.',
+          },
+          '/terms': {
+            title: 'Terms & Conditions – ImageSizePro',
+            description: 'Read ImageSizePro\'s terms and conditions. Free image compression tool with 100% client-side processing.',
+          },
+        };
+
+        const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+        const metadata = metadataByPath[normalizedPath];
+
+        if (!metadata) return;
+
+        const canonicalUrl = metadata.canonical || `${siteUrl}${normalizedPath}`;
+        document.title = metadata.title;
+
+        const upsertMeta = (attr, key, content) => {
+          let element = document.head.querySelector(`meta[${attr}="${key}"]`);
+          if (!element) {
+            element = document.createElement('meta');
+            element.setAttribute(attr, key);
+            document.head.appendChild(element);
+          }
+          element.setAttribute('content', content);
+        };
+
+        let canonical = document.head.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+          canonical = document.createElement('link');
+          canonical.setAttribute('rel', 'canonical');
+          document.head.appendChild(canonical);
+        }
+        canonical.setAttribute('href', canonicalUrl);
+
+        upsertMeta('name', 'description', metadata.description);
+        upsertMeta('property', 'og:type', 'website');
+        upsertMeta('property', 'og:url', canonicalUrl);
+        upsertMeta('property', 'og:title', metadata.title);
+        upsertMeta('property', 'og:description', metadata.description);
+        upsertMeta('property', 'og:image', ogImage);
+        upsertMeta('name', 'twitter:card', 'summary_large_image');
+        upsertMeta('name', 'twitter:title', metadata.title);
+        upsertMeta('name', 'twitter:description', metadata.description);
+        upsertMeta('name', 'twitter:image', ogImage);
+      })();
+    </script>
   </head>
 
   <body>
