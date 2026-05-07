@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -118,6 +118,13 @@ const tools: ToolCard[] = [
     title: 'Image Speed Analyzer',
     description: 'Analyze website images, detect LCP issues, and get WebP & AVIF compression recommendations. Powered by Cloudinary.',
     path: '/image-speed-analyzer',
+    available: true,
+  },
+  {
+    icon: Hash,
+    title: 'Word Counter',
+    description: 'Count words, characters, sentences, paragraphs, reading time, speaking time & keyword density — all in real time.',
+    path: '/word-counter',
     available: true,
   },
   {
