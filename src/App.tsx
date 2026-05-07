@@ -24,6 +24,7 @@ import ImageToText from "./pages/ImageToText";
 import ScreenshotGenerator from "./pages/ScreenshotGenerator";
 import ImageSpeedAnalyzer from "./pages/ImageSpeedAnalyzer";
 import ImageCompressor from "./pages/ImageCompressor";
+import WordCounter from "./pages/WordCounter";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -54,6 +55,7 @@ const App = () => (
             <Route path="/website-screenshot" element={<ScreenshotGenerator />} />
             <Route path="/image-speed-analyzer" element={<ImageSpeedAnalyzer />} />
             <Route path="/image-compressor" element={<ImageCompressor />} />
+            <Route path="/word-counter" element={<WordCounter />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
