@@ -121,6 +121,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Hash,
+    title: 'Word Counter',
+    description: 'Count words, characters, sentences, paragraphs, reading time, speaking time & keyword density — all in real time.',
+    path: '/word-counter',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',
