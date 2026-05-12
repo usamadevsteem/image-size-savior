@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -125,6 +125,34 @@ const tools: ToolCard[] = [
     title: 'Word Counter',
     description: 'Count words, characters, sentences, paragraphs, reading time, speaking time & keyword density — all in real time.',
     path: '/word-counter',
+    available: true,
+  },
+  {
+    icon: FileUp,
+    title: 'JPG to PDF Converter',
+    description: 'Merge multiple JPG images into a single PDF. Pick page size, orientation and quality — 100% client-side.',
+    path: '/jpg-to-pdf',
+    available: true,
+  },
+  {
+    icon: FileUp,
+    title: 'PNG to PDF Converter',
+    description: 'Convert PNG images into one clean PDF document with custom page size, margin and orientation.',
+    path: '/png-to-pdf',
+    available: true,
+  },
+  {
+    icon: FileDown,
+    title: 'PDF to JPG Converter',
+    description: 'Render every PDF page to a high-quality JPG image. Choose DPI, page range and download as ZIP.',
+    path: '/pdf-to-jpg',
+    available: true,
+  },
+  {
+    icon: FileDown,
+    title: 'PDF to PNG Converter',
+    description: 'Convert PDF pages to crisp PNG images at up to 216 DPI. Page range and ZIP download supported.',
+    path: '/pdf-to-png',
     available: true,
   },
   {

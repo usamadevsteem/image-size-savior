@@ -25,6 +25,10 @@ import ScreenshotGenerator from "./pages/ScreenshotGenerator";
 import ImageSpeedAnalyzer from "./pages/ImageSpeedAnalyzer";
 import ImageCompressor from "./pages/ImageCompressor";
 import WordCounter from "./pages/WordCounter";
+import JpgToPdf from "./pages/JpgToPdf";
+import PngToPdf from "./pages/PngToPdf";
+import PdfToJpg from "./pages/PdfToJpg";
+import PdfToPng from "./pages/PdfToPng";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -56,6 +60,10 @@ const App = () => (
             <Route path="/image-speed-analyzer" element={<ImageSpeedAnalyzer />} />
             <Route path="/image-compressor" element={<ImageCompressor />} />
             <Route path="/word-counter" element={<WordCounter />} />
+            <Route path="/jpg-to-pdf" element={<JpgToPdf />} />
+            <Route path="/png-to-pdf" element={<PngToPdf />} />
+            <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
+            <Route path="/pdf-to-png" element={<PdfToPng />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
