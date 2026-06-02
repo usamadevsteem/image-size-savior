@@ -75,10 +75,13 @@ const SpeechEnhancer = () => {
         const step = Math.max(1, Math.floor(data.length / w));
         ctx.clearRect(0, 0, w, h);
 
+        const styles = getComputedStyle(document.documentElement);
+        const primary = `hsl(${styles.getPropertyValue('--primary').trim()})`;
         const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, '#c084fc');
-        grad.addColorStop(1, '#7c3aed');
+        grad.addColorStop(0, primary);
+        grad.addColorStop(1, primary);
         ctx.fillStyle = grad;
+
 
         for (let i = 0; i < w; i++) {
           let min = 1, max = -1;
@@ -258,24 +261,22 @@ const SpeechEnhancer = () => {
 
       <main className="flex-1">
         {/* Hero / Tool */}
-        <section className="relative overflow-hidden">
-          {/* Purple gradient backdrop */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#1a0b2e] via-[#2d1259] to-[#7c3aed]" />
-          <div className="absolute inset-0 -z-10 opacity-40 [background:radial-gradient(circle_at_20%_20%,#a855f7_0%,transparent_45%),radial-gradient(circle_at_80%_60%,#6366f1_0%,transparent_45%)]" />
+        <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background">
+          <div className="absolute inset-0 -z-10 opacity-60 [background:radial-gradient(circle_at_20%_20%,hsl(var(--primary)/0.18)_0%,transparent_45%),radial-gradient(circle_at_80%_60%,hsl(var(--primary)/0.12)_0%,transparent_45%)]" />
 
           <div className="container max-w-5xl mx-auto px-4 pt-16 pb-24 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90 text-xs font-semibold mb-6 animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-6 animate-fade-in">
               <Sparkles className="w-3.5 h-3.5" /> AI-powered • 100% Private
             </div>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.05] animate-fade-in">
-              Enhance <span className="bg-gradient-to-r from-fuchsia-300 via-purple-200 to-indigo-200 bg-clip-text text-transparent">Speech</span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-foreground tracking-tight leading-[1.05] animate-fade-in">
+              Enhance <span className="text-primary">Speech</span>
             </h1>
-            <p className="mt-5 text-lg md:text-xl text-purple-100/80 max-w-xl mx-auto animate-fade-in">
+            <p className="mt-5 text-lg md:text-xl text-muted-foreground max-w-xl mx-auto animate-fade-in">
               Remove background noise and echo
             </p>
 
-            {/* Glass card */}
-            <div className="mt-10 mx-auto max-w-3xl rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_20px_60px_-15px_rgba(124,58,237,0.6)] p-6 md:p-8 animate-scale-in">
+            {/* Card */}
+            <div className="mt-10 mx-auto max-w-3xl rounded-3xl bg-card border border-border shadow-xl p-6 md:p-8 animate-scale-in">
               {!file && (
                 <div
                   onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -283,7 +284,7 @@ const SpeechEnhancer = () => {
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
                   className={`cursor-pointer rounded-2xl border-2 border-dashed transition-all duration-300 p-10 md:p-14 text-center
-                    ${isDragging ? 'border-fuchsia-300 bg-white/10 scale-[1.01]' : 'border-white/30 hover:border-white/60 hover:bg-white/5'}`}
+                    ${isDragging ? 'border-primary bg-primary/5 scale-[1.01]' : 'border-border hover:border-primary/60 hover:bg-primary/5'}`}
                 >
                   <input
                     ref={fileInputRef}
@@ -292,11 +293,11 @@ const SpeechEnhancer = () => {
                     className="hidden"
                     onChange={(e) => e.target.files && handleFiles(e.target.files)}
                   />
-                  <div className="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-900/50 mb-5">
-                    <Upload className="w-8 h-8 text-white" />
+                  <div className="mx-auto w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 mb-5">
+                    <Upload className="w-8 h-8 text-primary-foreground" />
                   </div>
-                  <p className="text-white font-semibold text-lg">Drop your audio here or click to upload</p>
-                  <p className="text-purple-200/70 text-sm mt-2">MP3 • WAV • AAC • M4A — up to any size</p>
+                  <p className="text-foreground font-semibold text-lg">Drop your audio here or click to upload</p>
+                  <p className="text-muted-foreground text-sm mt-2">MP3 • WAV • AAC • M4A — up to any size</p>
                 </div>
               )}
 
@@ -304,17 +305,17 @@ const SpeechEnhancer = () => {
                 <div className="text-left space-y-5 animate-fade-in">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 flex items-center justify-center shrink-0">
-                        <Mic className="w-5 h-5 text-white" />
+                      <div className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                        <Mic className="w-5 h-5 text-primary-foreground" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-white font-semibold truncate">{file.name}</p>
-                        <p className="text-purple-200/70 text-xs">{formatBytes(file.size)}</p>
+                        <p className="text-foreground font-semibold truncate">{file.name}</p>
+                        <p className="text-muted-foreground text-xs">{formatBytes(file.size)}</p>
                       </div>
                     </div>
                     <button
                       onClick={handleReset}
-                      className="text-purple-200/70 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/10"
+                      className="text-muted-foreground hover:text-foreground transition-colors p-2 rounded-lg hover:bg-muted"
                       aria-label="Remove file"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -322,33 +323,33 @@ const SpeechEnhancer = () => {
                   </div>
 
                   {/* Waveform */}
-                  <div className="rounded-xl bg-black/30 border border-white/10 p-3">
+                  <div className="rounded-xl bg-muted border border-border p-3">
                     <canvas ref={canvasRef} className="w-full h-[120px] block" />
                   </div>
 
                   {/* Status / Action */}
                   {(status === 'loading-ffmpeg' || status === 'processing') && (
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-sm text-purple-100">
+                      <div className="flex items-center justify-between text-sm text-foreground">
                         <span className="flex items-center gap-2">
                           <Loader2 className="w-4 h-4 animate-spin" />
                           {status === 'loading-ffmpeg' ? 'Loading AI engine…' : 'Enhancing speech…'}
                         </span>
                         <span>{progress}%</span>
                       </div>
-                      <Progress value={progress} className="bg-white/10" />
+                      <Progress value={progress} />
                     </div>
                   )}
 
                   {error && (
-                    <p className="text-rose-200 text-sm bg-rose-500/20 border border-rose-400/30 rounded-lg px-3 py-2">{error}</p>
+                    <p className="text-destructive text-sm bg-destructive/10 border border-destructive/30 rounded-lg px-3 py-2">{error}</p>
                   )}
 
                   {status !== 'done' && (
                     <Button
                       onClick={handleEnhance}
                       disabled={status === 'loading-ffmpeg' || status === 'processing'}
-                      className="w-full h-12 text-base font-semibold bg-gradient-to-r from-fuchsia-500 to-indigo-600 hover:from-fuchsia-400 hover:to-indigo-500 text-white border-0 shadow-lg shadow-purple-900/40 transition-all duration-300 hover:scale-[1.01]"
+                      className="w-full h-12 text-base font-semibold transition-all duration-300 hover:scale-[1.01]"
                     >
                       <Wand2 className="w-5 h-5 mr-2" />
                       Start Enhancing
@@ -357,14 +358,13 @@ const SpeechEnhancer = () => {
 
                   {status === 'done' && enhanced && (
                     <div className="space-y-4 animate-fade-in">
-                      {/* Before/After */}
                       <div className="grid md:grid-cols-2 gap-3">
-                        <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-                          <p className="text-xs uppercase tracking-wider text-purple-200/70 mb-2">Before</p>
+                        <div className="rounded-xl bg-muted border border-border p-3">
+                          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Before</p>
                           <audio src={originalUrl} controls className="w-full" />
                         </div>
-                        <div className="rounded-xl bg-gradient-to-br from-fuchsia-500/20 to-indigo-500/20 border border-fuchsia-300/30 p-3">
-                          <p className="text-xs uppercase tracking-wider text-fuchsia-200 mb-2 flex items-center gap-1">
+                        <div className="rounded-xl bg-primary/10 border border-primary/30 p-3">
+                          <p className="text-xs uppercase tracking-wider text-primary mb-2 flex items-center gap-1">
                             <Sparkles className="w-3 h-3" /> After
                           </p>
                           <audio src={enhanced.url} controls className="w-full" />
@@ -374,7 +374,7 @@ const SpeechEnhancer = () => {
                       <a
                         href={enhanced.url}
                         download={enhanced.name}
-                        className="flex items-center justify-center gap-2 w-full h-12 rounded-md font-semibold bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-white shadow-lg shadow-emerald-900/40 transition-all duration-300 hover:scale-[1.01]"
+                        className="flex items-center justify-center gap-2 w-full h-12 rounded-md font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:scale-[1.01]"
                       >
                         <Download className="w-5 h-5" />
                         Download Enhanced Audio ({formatBytes(enhanced.enhancedSize)})
@@ -386,15 +386,15 @@ const SpeechEnhancer = () => {
             </div>
 
             {/* Feature pills */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm text-purple-100/80">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
               {[
                 { i: Waves, t: 'Noise reduction' },
                 { i: Volume2, t: 'Echo removal' },
                 { i: Mic, t: 'Voice clarity' },
                 { i: ShieldCheck, t: '100% private' },
               ].map(({ i: Icon, t }) => (
-                <span key={t} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
-                  <Icon className="w-4 h-4" /> {t}
+                <span key={t} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-border">
+                  <Icon className="w-4 h-4 text-primary" /> {t}
                 </span>
               ))}
             </div>
@@ -414,9 +414,10 @@ const SpeechEnhancer = () => {
               { i: Mic, t: 'Voice Clarity Boost', d: 'Compression and EQ bring forward the speech frequencies, making every word crisp and intelligible.' },
             ].map(({ i: Icon, t, d }) => (
               <div key={t} className="rounded-2xl p-6 bg-card border border-border hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6 text-primary-foreground" />
                 </div>
+
                 <h3 className="text-lg font-bold text-foreground mb-2">{t}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
               </div>
