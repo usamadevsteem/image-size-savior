@@ -414,9 +414,10 @@ const SpeechEnhancer = () => {
               { i: Mic, t: 'Voice Clarity Boost', d: 'Compression and EQ bring forward the speech frequencies, making every word crisp and intelligible.' },
             ].map(({ i: Icon, t, d }) => (
               <div key={t} className="rounded-2xl p-6 bg-card border border-border hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6 text-primary-foreground" />
                 </div>
+
                 <h3 className="text-lg font-bold text-foreground mb-2">{t}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
               </div>
