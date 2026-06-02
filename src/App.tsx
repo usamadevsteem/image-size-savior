@@ -29,6 +29,7 @@ import JpgToPdf from "./pages/JpgToPdf";
 import PngToPdf from "./pages/PngToPdf";
 import PdfToJpg from "./pages/PdfToJpg";
 import PdfToPng from "./pages/PdfToPng";
+import SpeechEnhancer from "./pages/SpeechEnhancer";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
