@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -153,6 +153,13 @@ const tools: ToolCard[] = [
     title: 'PDF to PNG Converter',
     description: 'Convert PDF pages to crisp PNG images at up to 216 DPI. Page range and ZIP download supported.',
     path: '/pdf-to-png',
+    available: true,
+  },
+  {
+    icon: Mic,
+    title: 'AI Speech Enhancer',
+    description: 'Remove background noise and echo from voice recordings. Studio-quality MP3 output — 100% in your browser.',
+    path: '/speech-enhancer',
     available: true,
   },
   {

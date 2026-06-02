@@ -29,6 +29,7 @@ import JpgToPdf from "./pages/JpgToPdf";
 import PngToPdf from "./pages/PngToPdf";
 import PdfToJpg from "./pages/PdfToJpg";
 import PdfToPng from "./pages/PdfToPng";
+import SpeechEnhancer from "./pages/SpeechEnhancer";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -64,6 +65,7 @@ const App = () => (
             <Route path="/png-to-pdf" element={<PngToPdf />} />
             <Route path="/pdf-to-jpg" element={<PdfToJpg />} />
             <Route path="/pdf-to-png" element={<PdfToPng />} />
+            <Route path="/speech-enhancer" element={<SpeechEnhancer />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
