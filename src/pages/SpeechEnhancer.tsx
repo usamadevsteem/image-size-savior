@@ -75,10 +75,13 @@ const SpeechEnhancer = () => {
         const step = Math.max(1, Math.floor(data.length / w));
         ctx.clearRect(0, 0, w, h);
 
+        const styles = getComputedStyle(document.documentElement);
+        const primary = `hsl(${styles.getPropertyValue('--primary').trim()})`;
         const grad = ctx.createLinearGradient(0, 0, 0, h);
-        grad.addColorStop(0, '#c084fc');
-        grad.addColorStop(1, '#7c3aed');
+        grad.addColorStop(0, primary);
+        grad.addColorStop(1, primary);
         ctx.fillStyle = grad;
+
 
         for (let i = 0; i < w; i++) {
           let min = 1, max = -1;
