@@ -156,6 +156,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Mic,
+    title: 'AI Speech Enhancer',
+    description: 'Remove background noise and echo from voice recordings. Studio-quality MP3 output — 100% in your browser.',
+    path: '/speech-enhancer',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',
