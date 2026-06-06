@@ -163,6 +163,13 @@ const tools: ToolCard[] = [
     available: true,
   },
   {
+    icon: Camera,
+    title: 'Video Screenshot Tool',
+    description: 'Capture perfect screenshots from any video frame. Step frame-by-frame and download PNG/JPG or ZIP — 100% in your browser.',
+    path: '/video-screenshot',
+    available: true,
+  },
+  {
     icon: Type,
     title: 'Watermark Tool',
     description: 'Add text or image watermarks to your photos in bulk. Protect your work with custom positioning and opacity.',
