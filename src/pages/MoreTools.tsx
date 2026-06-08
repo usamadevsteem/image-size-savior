@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic, CalendarClock } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -167,6 +167,13 @@ const tools: ToolCard[] = [
     title: 'Video Screenshot Tool',
     description: 'Capture perfect screenshots from any video frame. Step frame-by-frame and download PNG/JPG or ZIP — 100% in your browser.',
     path: '/video-screenshot',
+    available: true,
+  },
+  {
+    icon: CalendarClock,
+    title: 'Social Media Account Age Checker',
+    description: 'Estimate the creation year of any Facebook, Instagram, TikTok or YouTube profile from its URL or username — free, no login.',
+    path: '/account-age-checker',
     available: true,
   },
   {
