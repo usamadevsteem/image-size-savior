@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic, CalendarClock } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic, CalendarClock, TrendingUp } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -174,6 +174,13 @@ const tools: ToolCard[] = [
     title: 'Social Media Account Age Checker',
     description: 'Estimate the creation year of any Facebook, Instagram, TikTok or YouTube profile from its URL or username — free, no login.',
     path: '/account-age-checker',
+    available: true,
+  },
+  {
+    icon: TrendingUp,
+    title: 'Free Domain Rating Checker',
+    description: 'Check the real Ahrefs Domain Rating (DR) of any website instantly. Powered by the official Ahrefs free API — accurate, no estimates.',
+    path: '/domain-rating',
     available: true,
   },
   {
