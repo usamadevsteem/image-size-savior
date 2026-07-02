@@ -33,6 +33,7 @@ import SpeechEnhancer from "./pages/SpeechEnhancer";
 import VideoScreenshot from "./pages/VideoScreenshot";
 import AccountAgeChecker from "./pages/AccountAgeChecker";
 import DomainRating from "./pages/DomainRating";
+import QrScanner from "./pages/QrScanner";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -72,6 +73,7 @@ const App = () => (
             <Route path="/video-screenshot" element={<VideoScreenshot />} />
             <Route path="/account-age-checker" element={<AccountAgeChecker />} />
             <Route path="/domain-rating" element={<DomainRating />} />
+            <Route path="/qr-scanner" element={<QrScanner />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
