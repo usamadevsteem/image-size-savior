@@ -34,6 +34,7 @@ import VideoScreenshot from "./pages/VideoScreenshot";
 import AccountAgeChecker from "./pages/AccountAgeChecker";
 import DomainRating from "./pages/DomainRating";
 import QrScanner from "./pages/QrScanner";
+import QrGenerator from "./pages/QrGenerator";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
