@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Link } from 'react-router-dom';
-import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic, CalendarClock, TrendingUp } from 'lucide-react';
+import { RefreshCw, Minimize2, ArrowRight, Sparkles, FileImage, Scissors, Palette, Type, Ratio, ImageOff, FileText, Package, Linkedin, Music, Wand2, Video, ScanText, Camera, Gauge, Hash, FileUp, FileDown, Mic, CalendarClock, TrendingUp, QrCode } from 'lucide-react';
 
 interface ToolCard {
   icon: React.ElementType;
@@ -181,6 +181,13 @@ const tools: ToolCard[] = [
     title: 'Free Domain Rating Checker',
     description: 'Check the real Ahrefs Domain Rating (DR) of any website instantly. Powered by the official Ahrefs free API — accurate, no estimates.',
     path: '/domain-rating',
+    available: true,
+  },
+  {
+    icon: QrCode,
+    title: 'QR Code Scanner',
+    description: 'Scan QR codes online from an image or your camera. Decodes URLs, WiFi, vCard, SMS and more — 100% in your browser.',
+    path: '/qr-scanner',
     available: true,
   },
   {
