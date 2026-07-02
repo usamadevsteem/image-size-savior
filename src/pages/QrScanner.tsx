@@ -300,7 +300,7 @@ const QrScannerPage: React.FC = () => {
                 Scan Now
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link to="/more-tools">
+                <Link to="/generate-qr">
                   <QrCode className="h-4 w-4" />
                   Generate QR
                 </Link>
