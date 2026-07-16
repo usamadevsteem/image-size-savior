@@ -125,12 +125,16 @@ export default function ImageToText() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>Image to Text Converter – Free OCR Tool Online</title>
-        <meta name="description" content="Extract text from images instantly using our free OCR tool powered by OCR.Space API. Supports English, Urdu, Arabic, Hindi & more." />
+        <title>Image to Text Converter – Free OCR | Image Size Savior</title>
+        <meta name="description" content="Extract text from photos and scans with our free online OCR tool. Supports English, Urdu, Arabic, Hindi & 20+ languages — instant and accurate." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-to-text" />
-        <meta property="og:title" content="Image to Text Converter – Free OCR Tool" />
-        <meta property="og:description" content="Convert images to editable text with high accuracy. Free, fast, and secure online OCR." />
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <meta property="og:title" content="Image to Text Converter – Free OCR | Image Size Savior" />
+        <meta property="og:description" content="Extract text from photos and scans with our free online OCR tool. Supports English, Urdu, Arabic, Hindi & 20+ languages — instant and accurate." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/image-to-text" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Image to Text Converter – Free OCR | Image Size Savior" />
+        <meta name="twitter:description" content="Extract text from photos and scans with our free online OCR tool. Supports English, Urdu, Arabic, Hindi & 20+ languages — instant and accurate." />
       </Helmet>
 
       <Header />

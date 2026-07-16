@@ -190,11 +190,16 @@ const Mp4ToMp3 = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>MP4 to MP3 Converter – Free Online Video to Audio Tool</title>
-        <meta name="description" content="Convert MP4 to MP3 online for free. Fast, secure, and high-quality audio extraction. No registration required." />
+        <title>MP4 to MP3 Converter – Free Online | Image Size Savior</title>
+        <meta name="description" content="Convert MP4 videos to high-quality MP3 audio online. Fast, secure and 100% browser-based — no signup, no uploads, no size limits." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/mp4-to-mp3" />
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
+        <meta property="og:title" content="MP4 to MP3 Converter – Free Online | Image Size Savior" />
+        <meta property="og:description" content="Convert MP4 videos to high-quality MP3 audio online. Fast, secure and 100% browser-based — no signup, no uploads, no size limits." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/mp4-to-mp3" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="MP4 to MP3 Converter – Free Online | Image Size Savior" />
+        <meta name="twitter:description" content="Convert MP4 videos to high-quality MP3 audio online. Fast, secure and 100% browser-based — no signup, no uploads, no size limits." />
       </Helmet>
 
       <Header />

@@ -327,20 +327,16 @@ const AccountAgeChecker: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Social Media Account Age Checker — Free Online Tool</title>
-        <meta
-          name="description"
-          content="Free Social Media Account Age Checker for Facebook, Instagram, TikTok & YouTube. Estimate when any profile was created in seconds — no login required."
-        />
+        <title>Social Media Account Age Checker – Free Tool | Image Size Savior</title>
+        <meta name="description" content="Check the estimated age of Facebook, Instagram, TikTok & YouTube accounts by URL or username. Free online account age checker — no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/account-age-checker" />
-        <meta property="og:title" content="Social Media Account Age Checker — Free Online Tool" />
-        <meta
-          property="og:description"
-          content="Check the estimated creation year of any Facebook, Instagram, TikTok or YouTube profile. Free, fast, no sign-up."
-        />
+        <meta property="og:title" content="Social Media Account Age Checker – Free Tool | Image Size Savior" />
+        <meta property="og:description" content="Check the estimated age of Facebook, Instagram, TikTok & YouTube accounts by URL or username. Free online account age checker — no signup." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/account-age-checker" />
         <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Social Media Account Age Checker – Free Tool | Image Size Savior" />
+        <meta name="twitter:description" content="Check the estimated age of Facebook, Instagram, TikTok & YouTube accounts by URL or username. Free online account age checker — no signup." />
       </Helmet>
       <Header />
 

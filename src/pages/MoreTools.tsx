@@ -204,9 +204,16 @@ const MoreTools = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>All Free Image Tools – Compress, Convert, Resize & More | ImageSizePro</title>
-        <meta name="description" content="Free online image tools: compress, convert, resize, crop, remove backgrounds, extract text, and more. All browser-based, no uploads needed." />
+        <title>All Free Online Image & File Tools | Image Size Savior</title>
+        <meta name="description" content="Compress, convert, resize, crop, OCR and remove backgrounds — every free online image, PDF and video tool in one place. Browser-based, no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/more-tools" />
+        <meta property="og:title" content="All Free Online Image & File Tools | Image Size Savior" />
+        <meta property="og:description" content="Compress, convert, resize, crop, OCR and remove backgrounds — every free online image, PDF and video tool in one place. Browser-based, no signup." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/more-tools" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="All Free Online Image & File Tools | Image Size Savior" />
+        <meta name="twitter:description" content="Compress, convert, resize, crop, OCR and remove backgrounds — every free online image, PDF and video tool in one place. Browser-based, no signup." />
       </Helmet>
       <Header />
       <main className="flex-1">

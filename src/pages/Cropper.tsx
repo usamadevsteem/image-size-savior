@@ -110,9 +110,16 @@ const CropperPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Image Cropper Online – Crop Photos Free with Aspect Ratios</title>
-        <meta name="description" content="Crop images online with precise controls. Choose aspect ratios or freeform crop. 100% browser-based, free, no sign-up needed." />
+        <title>Image Cropper Online – Free Photo Crop | Image Size Savior</title>
+        <meta name="description" content="Crop photos online with precise pixel controls and popular aspect ratios like 1:1, 16:9 & 4:5. Free, instant, browser-based, no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-cropper" />
+        <meta property="og:title" content="Image Cropper Online – Free Photo Crop | Image Size Savior" />
+        <meta property="og:description" content="Crop photos online with precise pixel controls and popular aspect ratios like 1:1, 16:9 & 4:5. Free, instant, browser-based, no signup." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/image-cropper" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Image Cropper Online – Free Photo Crop | Image Size Savior" />
+        <meta name="twitter:description" content="Crop photos online with precise pixel controls and popular aspect ratios like 1:1, 16:9 & 4:5. Free, instant, browser-based, no signup." />
       </Helmet>
       <Header />
       <main className="flex-1">

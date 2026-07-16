@@ -252,25 +252,16 @@ const QrScannerPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>Free QR Code Scanner Online | Scan QR Codes from Image or Camera</title>
-        <meta
-          name="description"
-          content="Scan QR codes online for free using your camera or upload an image. Fast, secure, mobile-friendly QR code scanner with instant results."
-        />
-        <meta
-          name="keywords"
-          content="QR Code Scanner, Scan QR Online, QR Scanner, QR Reader, Scan QR from Image, Camera QR Scanner"
-        />
+        <title>QR Code Scanner Online – Image or Camera | Image Size Savior</title>
+        <meta name="description" content="Scan QR codes online from an uploaded image or your camera. Free, instant, browser-based QR reader — no app or signup required." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/qr-scanner" />
-        <meta property="og:title" content="Free QR Code Scanner Online" />
-        <meta
-          property="og:description"
-          content="Scan QR codes online instantly from an image or your camera. 100% free, private, and mobile-friendly."
-        />
+        <meta property="og:title" content="QR Code Scanner Online – Image or Camera | Image Size Savior" />
+        <meta property="og:description" content="Scan QR codes online from an uploaded image or your camera. Free, instant, browser-based QR reader — no app or signup required." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/qr-scanner" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <meta name="twitter:title" content="QR Code Scanner Online – Image or Camera | Image Size Savior" />
+        <meta name="twitter:description" content="Scan QR codes online from an uploaded image or your camera. Free, instant, browser-based QR reader — no app or signup required." />
       </Helmet>
 
       <Header />

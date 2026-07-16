@@ -217,15 +217,16 @@ const ScreenshotGenerator: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Website Screenshot Online — Free Full Page Capture Tool</title>
-        <meta
-          name="description"
-          content="Take a screenshot of any website online for free. Capture full page screenshots in JPEG, PNG or WebP. Fast, accurate, no signup."
-        />
+        <title>Website Screenshot Tool – Full Page Capture | Image Size Savior</title>
+        <meta name="description" content="Capture full-page screenshots of any website online. Free, instant JPG/PNG/WebP captures at any resolution — no signup, no browser extension." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/website-screenshot" />
-        <meta property="og:title" content="Website Screenshot Online — Free Full Page Capture" />
-        <meta property="og:description" content="Capture full page screenshots of any website in seconds. Free, fast, and accurate." />
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <meta property="og:title" content="Website Screenshot Tool – Full Page Capture | Image Size Savior" />
+        <meta property="og:description" content="Capture full-page screenshots of any website online. Free, instant JPG/PNG/WebP captures at any resolution — no signup, no browser extension." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/website-screenshot" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Website Screenshot Tool – Full Page Capture | Image Size Savior" />
+        <meta name="twitter:description" content="Capture full-page screenshots of any website online. Free, instant JPG/PNG/WebP captures at any resolution — no signup, no browser extension." />
       </Helmet>
 
       <Header />

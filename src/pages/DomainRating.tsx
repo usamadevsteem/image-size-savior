@@ -74,25 +74,16 @@ export default function DomainRating() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Free Domain Rating Checker – Real Ahrefs DR Score | ImageSizePro</title>
-        <meta name="description" content="Check the real Ahrefs Domain Rating (DR) of any website instantly. Free, accurate DR checker powered by the official Ahrefs API. No sign-up required." />
+        <title>Free Domain Rating Checker – Ahrefs DR | Image Size Savior</title>
+        <meta name="description" content="Check any website's real Ahrefs Domain Rating (DR) score instantly. Free, accurate DR checker powered by the official Ahrefs API — no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/domain-rating" />
-        <meta property="og:title" content="Free Domain Rating Checker – Real Ahrefs DR" />
-        <meta property="og:description" content="Instantly check any website's Ahrefs Domain Rating with the official free API." />
+        <meta property="og:title" content="Free Domain Rating Checker – Ahrefs DR | Image Size Savior" />
+        <meta property="og:description" content="Check any website's real Ahrefs Domain Rating (DR) score instantly. Free, accurate DR checker powered by the official Ahrefs API — no signup." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/domain-rating" />
-        <script type="application/ld+json">{JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: 'Free Domain Rating Checker',
-          applicationCategory: 'SEOApplication',
-          operatingSystem: 'Any',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        })}</script>
-        <script type="application/ld+json">{JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-        })}</script>
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Free Domain Rating Checker – Ahrefs DR | Image Size Savior" />
+        <meta name="twitter:description" content="Check any website's real Ahrefs Domain Rating (DR) score instantly. Free, accurate DR checker powered by the official Ahrefs API — no signup." />
       </Helmet>
       <Header />
       <main className="flex-1">

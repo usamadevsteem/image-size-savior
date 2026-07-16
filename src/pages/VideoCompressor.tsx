@@ -234,11 +234,16 @@ const VideoCompressor = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Video Compressor Online – Reduce Video Size Free</title>
-        <meta name="description" content="Compress video files online without losing quality. Reduce MP4, MOV, AVI size for free. Fast, secure, 100% browser-based video compressor." />
-        <meta name="keywords" content="video compressor online, compress video without losing quality, reduce video size online free, MP4 compressor, video size reducer" />
+        <title>Video Compressor Online – Free MP4 Shrink | Image Size Savior</title>
+        <meta name="description" content="Compress MP4, MOV and AVI videos online without losing quality. Free, browser-based video size reducer — no uploads, no signup, no watermark." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/video-compressor" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <meta property="og:title" content="Video Compressor Online – Free MP4 Shrink | Image Size Savior" />
+        <meta property="og:description" content="Compress MP4, MOV and AVI videos online without losing quality. Free, browser-based video size reducer — no uploads, no signup, no watermark." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/video-compressor" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Video Compressor Online – Free MP4 Shrink | Image Size Savior" />
+        <meta name="twitter:description" content="Compress MP4, MOV and AVI videos online without losing quality. Free, browser-based video size reducer — no uploads, no signup, no watermark." />
       </Helmet>
 
       <Header />

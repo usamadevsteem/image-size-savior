@@ -227,19 +227,16 @@ const VideoScreenshot: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Video Screenshot Tool — Capture Frames From Any Video Free | ImageSizePro</title>
-        <meta
-          name="description"
-          content="Capture perfect screenshots from any video frame online for free. Upload MP4, MOV, WEBM and download high-quality PNG or JPG images. 100% browser-based, no watermark."
-        />
+        <title>Video Screenshot Tool – Capture Frames Free | Image Size Savior</title>
+        <meta name="description" content="Capture screenshots from any video at native resolution. Free online video frame grabber with PNG/JPG export and bulk ZIP — no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/video-screenshot" />
-        <meta property="og:title" content="Video Screenshot Tool — Capture Frames From Any Video Free" />
-        <meta
-          property="og:description"
-          content="Capture perfect screenshots from any video frame online for free. 100% browser-based, no watermark."
-        />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+        <meta property="og:title" content="Video Screenshot Tool – Capture Frames Free | Image Size Savior" />
+        <meta property="og:description" content="Capture screenshots from any video at native resolution. Free online video frame grabber with PNG/JPG export and bulk ZIP — no signup." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/video-screenshot" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Video Screenshot Tool – Capture Frames Free | Image Size Savior" />
+        <meta name="twitter:description" content="Capture screenshots from any video at native resolution. Free online video frame grabber with PNG/JPG export and bulk ZIP — no signup." />
       </Helmet>
       <Header />
 

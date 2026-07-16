@@ -370,11 +370,16 @@ const WatermarkRemover = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>AI Watermark Remover – Remove Watermarks from Images & Videos Free</title>
-        <meta name="description" content="Remove watermarks from images and videos using AI. Free online tool with smart background reconstruction. No signup required." />
-        <meta name="keywords" content="watermark remover, remove watermark, AI watermark remover, remove watermark from image, remove watermark from video, free watermark remover" />
+        <title>AI Watermark Remover for Images & Video | Image Size Savior</title>
+        <meta name="description" content="Remove watermarks from photos and videos with AI. Free online watermark remover with smart background reconstruction — no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/watermark-remover" />
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <meta property="og:title" content="AI Watermark Remover for Images & Video | Image Size Savior" />
+        <meta property="og:description" content="Remove watermarks from photos and videos with AI. Free online watermark remover with smart background reconstruction — no signup needed." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/watermark-remover" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="AI Watermark Remover for Images & Video | Image Size Savior" />
+        <meta name="twitter:description" content="Remove watermarks from photos and videos with AI. Free online watermark remover with smart background reconstruction — no signup needed." />
       </Helmet>
 
       <Header />

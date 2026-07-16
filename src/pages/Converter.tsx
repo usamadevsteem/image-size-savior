@@ -99,9 +99,16 @@ const Converter = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Image Format Converter – Convert PNG, JPG, WebP, AVIF Online Free</title>
-        <meta name="description" content="Convert images between PNG, JPG, WebP, SVG, GIF, AVIF, TIFF, HEIC formats instantly. 100% browser-based, free, no uploads required." />
+        <title>Image Format Converter – PNG JPG WebP AVIF | Image Size Savior</title>
+        <meta name="description" content="Convert images between PNG, JPG, WebP, GIF, AVIF, TIFF & HEIC instantly. Free bulk image converter — 100% browser-based, no uploads." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/converter" />
+        <meta property="og:title" content="Image Format Converter – PNG JPG WebP AVIF | Image Size Savior" />
+        <meta property="og:description" content="Convert images between PNG, JPG, WebP, GIF, AVIF, TIFF & HEIC instantly. Free bulk image converter — 100% browser-based, no uploads." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/converter" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Image Format Converter – PNG JPG WebP AVIF | Image Size Savior" />
+        <meta name="twitter:description" content="Convert images between PNG, JPG, WebP, GIF, AVIF, TIFF & HEIC instantly. Free bulk image converter — 100% browser-based, no uploads." />
       </Helmet>
       <Header />
       <main className="flex-1">
