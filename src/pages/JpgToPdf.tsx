@@ -5,9 +5,8 @@ const JpgToPdf = () => (
     config={{
       format: 'jpg',
       title: 'JPG to PDF Converter',
-      metaTitle: 'JPG to PDF Converter — Convert JPG Images to PDF Free | ImageSizePro',
-      metaDescription:
-        'Convert JPG images to PDF online for free. Merge multiple JPGs into a single PDF with custom page size, margins and quality. 100% browser-based, no uploads.',
+      metaTitle: 'JPG to PDF Converter – Merge Images Free | Image Size Savior',
+      metaDescription: 'Convert JPG images to PDF online for free. Merge multiple JPGs into one PDF with custom page size, margins and quality. 100% browser-based, no uploads.',
       canonical: 'https://image-size-pro.lovable.app/jpg-to-pdf',
       h1: 'JPG to PDF Converter',
       intro:
