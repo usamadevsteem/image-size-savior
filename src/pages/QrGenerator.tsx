@@ -318,25 +318,16 @@ const QrGeneratorPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>Free QR Code Generator Online – Create QR Codes for URL, WiFi, Text & More</title>
-        <meta
-          name="description"
-          content="Generate custom QR codes online for URLs, text, WiFi, contact details, phone numbers, emails and more. Download high-quality QR codes instantly for free."
-        />
-        <meta name="keywords" content="QR Code Generator, Free QR Generator, WiFi QR Code, vCard QR, URL QR, Create QR Code" />
-        <meta name="robots" content="index, follow" />
+        <title>QR Code Generator – URL, WiFi, vCard & More Free</title>
+        <meta name="description" content="Create custom QR codes for URLs, WiFi, text, email, SMS, vCard & location. Free, instant, download as PNG or SVG — no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/generate-qr" />
-        <meta property="og:title" content="Free QR Code Generator Online" />
-        <meta
-          property="og:description"
-          content="Create high-quality QR codes for URL, text, WiFi, vCard, email, phone, SMS and geo-location. Download PNG and SVG instantly."
-        />
+        <meta property="og:title" content="QR Code Generator – URL, WiFi, vCard & More Free" />
+        <meta property="og:description" content="Create custom QR codes for URLs, WiFi, text, email, SMS, vCard & location. Free, instant, download as PNG or SVG — no signup needed." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/generate-qr" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Free QR Code Generator Online" />
-        <meta name="twitter:description" content="Create QR codes for URL, WiFi, vCard, and more. Free, private, and instant." />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <meta name="twitter:title" content="QR Code Generator – URL, WiFi, vCard & More Free" />
+        <meta name="twitter:description" content="Create custom QR codes for URLs, WiFi, text, email, SMS, vCard & location. Free, instant, download as PNG or SVG — no signup needed." />
       </Helmet>
 
       <Header />

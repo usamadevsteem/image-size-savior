@@ -228,21 +228,16 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>ImageSizePro – Free Bulk Image Compressor | Compress Below 100KB</title>
-        <meta name="description" content="Compress images below 100KB in bulk for free. Convert JPG, PNG to WebP. 100% client-side — your images never leave your browser. Up to 300 images at once." />
-        <link rel="canonical" href={SITE_URL} />
+        <title>Bulk Image Compressor Below 100KB | Image Size Savior</title>
+        <meta name="description" content="Compress JPG, PNG & WebP images below 100KB in bulk — free, instant and 100% browser-based. No uploads, no signup, up to 300 images at once." />
+        <link rel="canonical" href="https://image-size-pro.lovable.app" />
+        <meta property="og:title" content="Bulk Image Compressor Below 100KB | Image Size Savior" />
+        <meta property="og:description" content="Compress JPG, PNG & WebP images below 100KB in bulk — free, instant and 100% browser-based. No uploads, no signup, up to 300 images at once." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={SITE_URL} />
-        <meta property="og:title" content="ImageSizePro – Free Bulk Image Compressor | Compress Below 100KB" />
-        <meta property="og:description" content="Compress images below 100KB in bulk for free. Convert JPG, PNG to WebP. 100% browser-based, no uploads." />
-        <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e471e6ca-014a-4f51-84c0-268675155973/id-preview-f4e234c3--9798c31e-aacd-412a-b7c3-f4356849dafb.lovable.app-1772708891337.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="ImageSizePro – Free Bulk Image Compressor" />
-        <meta name="twitter:description" content="Compress images below 100KB in bulk for free. 100% client-side, no sign-up needed." />
-        <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e471e6ca-014a-4f51-84c0-268675155973/id-preview-f4e234c3--9798c31e-aacd-412a-b7c3-f4356849dafb.lovable.app-1772708891337.png" />
-        <meta name="robots" content="index, follow" />
-        <script type="application/ld+json">{JSON.stringify(jsonLdSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <meta name="twitter:title" content="Bulk Image Compressor Below 100KB | Image Size Savior" />
+        <meta name="twitter:description" content="Compress JPG, PNG & WebP images below 100KB in bulk — free, instant and 100% browser-based. No uploads, no signup, up to 300 images at once." />
       </Helmet>
 
       <Header />

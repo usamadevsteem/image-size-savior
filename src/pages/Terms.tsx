@@ -7,9 +7,16 @@ const Terms = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Terms & Conditions – ImageSizePro</title>
-        <meta name="description" content="Read ImageSizePro's terms and conditions. Free image compression tool with 100% client-side processing." />
+        <title>Terms & Conditions | Image Size Savior</title>
+        <meta name="description" content="Read the terms of use for Image Size Savior — a free suite of browser-based image, PDF and video tools. Fair use, no accounts, no hidden costs." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/terms" />
+        <meta property="og:title" content="Terms & Conditions | Image Size Savior" />
+        <meta property="og:description" content="Read the terms of use for Image Size Savior — a free suite of browser-based image, PDF and video tools. Fair use, no accounts, no hidden costs." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/terms" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Terms & Conditions | Image Size Savior" />
+        <meta name="twitter:description" content="Read the terms of use for Image Size Savior — a free suite of browser-based image, PDF and video tools. Fair use, no accounts, no hidden costs." />
       </Helmet>
       <Header />
       <main className="flex-1 container max-w-3xl mx-auto px-4 py-16">

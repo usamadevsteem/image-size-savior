@@ -122,9 +122,16 @@ const PdfCompress: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>PDF Compressor Online – Reduce PDF File Size Free</title>
-        <meta name="description" content="Compress PDF files to reduce size while maintaining quality. Multiple compression levels. 100% browser-based, free, no uploads." />
+        <title>PDF Compressor – Reduce PDF Size Free | Image Size Savior</title>
+        <meta name="description" content="Compress PDF files to a smaller size while keeping quality. Free online PDF compressor — 100% browser-based, no uploads, no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/pdf-compress" />
+        <meta property="og:title" content="PDF Compressor – Reduce PDF Size Free | Image Size Savior" />
+        <meta property="og:description" content="Compress PDF files to a smaller size while keeping quality. Free online PDF compressor — 100% browser-based, no uploads, no signup." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/pdf-compress" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PDF Compressor – Reduce PDF Size Free | Image Size Savior" />
+        <meta name="twitter:description" content="Compress PDF files to a smaller size while keeping quality. Free online PDF compressor — 100% browser-based, no uploads, no signup." />
       </Helmet>
       <Header />
       <main className="flex-1">

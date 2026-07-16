@@ -145,9 +145,16 @@ const BulkDownloader: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Bulk Image Downloader – Download Images from URLs in Bulk</title>
-        <meta name="description" content="Download images in bulk from a list of URLs. Preview, validate, and save all as a ZIP file instantly. Free online bulk image downloader." />
+        <title>Bulk Image Downloader – Grab URLs to ZIP Free</title>
+        <meta name="description" content="Download images in bulk from a list of URLs and save them all as a ZIP. Free online bulk image downloader — instant, no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/bulk-downloader" />
+        <meta property="og:title" content="Bulk Image Downloader – Grab URLs to ZIP Free" />
+        <meta property="og:description" content="Download images in bulk from a list of URLs and save them all as a ZIP. Free online bulk image downloader — instant, no signup needed." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/bulk-downloader" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Bulk Image Downloader – Grab URLs to ZIP Free" />
+        <meta name="twitter:description" content="Download images in bulk from a list of URLs and save them all as a ZIP. Free online bulk image downloader — instant, no signup needed." />
       </Helmet>
       <Header />
       <main className="flex-1 container max-w-4xl mx-auto px-4 py-10">

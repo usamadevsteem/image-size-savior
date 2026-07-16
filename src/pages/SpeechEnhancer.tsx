@@ -246,15 +246,16 @@ const SpeechEnhancer = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>AI Speech Enhancer – Remove Background Noise & Echo Free | ImageSizePro</title>
-        <meta name="description" content="Free AI Speech Enhancer — remove background noise, echo and reverb from MP3, WAV & AAC recordings. Studio-quality voice clarity, 100% browser-based, no uploads." />
+        <title>AI Speech Enhancer – Remove Noise & Echo | Image Size Savior</title>
+        <meta name="description" content="Clean up voice recordings with AI. Remove background noise, echo and reverb from MP3, WAV & AAC — free, browser-based, no uploads." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/speech-enhancer" />
-        <meta property="og:title" content="AI Speech Enhancer – Remove Noise & Echo Free" />
-        <meta property="og:description" content="Enhance speech recordings instantly. Remove background noise & echo with AI, 100% in your browser." />
+        <meta property="og:title" content="AI Speech Enhancer – Remove Noise & Echo | Image Size Savior" />
+        <meta property="og:description" content="Clean up voice recordings with AI. Remove background noise, echo and reverb from MP3, WAV & AAC — free, browser-based, no uploads." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/speech-enhancer" />
         <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="AI Speech Enhancer – Remove Noise & Echo | Image Size Savior" />
+        <meta name="twitter:description" content="Clean up voice recordings with AI. Remove background noise, echo and reverb from MP3, WAV & AAC — free, browser-based, no uploads." />
       </Helmet>
 
       <Header />

@@ -148,16 +148,16 @@ const WordCounter: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Free Word Counter Tool — Count Words, Characters & Sentences | ImageSizePro</title>
-        <meta name="description" content="Free online word counter, character counter, sentence counter & keyword density checker. Real-time analysis with reading time and speaking time. 100% browser-based, no sign-up." />
+        <title>Free Word Counter – Words, Characters & Reading Time</title>
+        <meta name="description" content="Count words, characters, sentences, paragraphs, reading time and keyword density in real time. Free online word counter — no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/word-counter" />
-        <meta property="og:title" content="Free Word Counter Tool — Count Words & Characters Online" />
-        <meta property="og:description" content="Instantly count words, characters, sentences, paragraphs, and analyze keyword density. Free, fast, and private." />
+        <meta property="og:title" content="Free Word Counter – Words, Characters & Reading Time" />
+        <meta property="og:description" content="Count words, characters, sentences, paragraphs, reading time and keyword density in real time. Free online word counter — no signup needed." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/word-counter" />
         <meta property="og:type" content="website" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Free Word Counter – Words, Characters & Reading Time" />
+        <meta name="twitter:description" content="Count words, characters, sentences, paragraphs, reading time and keyword density in real time. Free online word counter — no signup needed." />
       </Helmet>
       <Header />
       <main className="flex-1">

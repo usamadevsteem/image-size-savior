@@ -113,12 +113,16 @@ const ImageSpeedAnalyzer = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Image Speed Analyzer – Analyze & Optimize Website Images for Faster Load Speed</title>
-        <meta name="description" content="Analyze your website images, reduce load time, and improve performance with our free Image Speed Analyzer tool powered by Cloudinary." />
+        <title>Image Speed Analyzer – Optimize Website Images</title>
+        <meta name="description" content="Analyze website images for size, format & load impact. Get WebP/AVIF savings and LCP fixes in seconds — free online image performance tool." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-speed-analyzer" />
-        <meta property="og:title" content="Image Speed Analyzer – Free Website Image Performance Checker" />
-        <meta property="og:description" content="Free tool to analyze website images, detect LCP issues, and get WebP/AVIF compression recommendations." />
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+        <meta property="og:title" content="Image Speed Analyzer – Optimize Website Images" />
+        <meta property="og:description" content="Analyze website images for size, format & load impact. Get WebP/AVIF savings and LCP fixes in seconds — free online image performance tool." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/image-speed-analyzer" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Image Speed Analyzer – Optimize Website Images" />
+        <meta name="twitter:description" content="Analyze website images for size, format & load impact. Get WebP/AVIF savings and LCP fixes in seconds — free online image performance tool." />
       </Helmet>
 
       <Header />

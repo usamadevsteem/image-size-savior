@@ -130,9 +130,16 @@ const Resizer = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Image Resizer Online – Resize Images to Exact Dimensions Free</title>
-        <meta name="description" content="Resize images to exact dimensions, scale by percentage, or use social media presets. 100% browser-based, free image resizer tool." />
+        <title>Image Resizer Online – Free & Instant | Image Size Savior</title>
+        <meta name="description" content="Resize images to exact pixel dimensions, percentage scale or social media presets. Free, instant, 100% browser-based — no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-resizer" />
+        <meta property="og:title" content="Image Resizer Online – Free & Instant | Image Size Savior" />
+        <meta property="og:description" content="Resize images to exact pixel dimensions, percentage scale or social media presets. Free, instant, 100% browser-based — no signup needed." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app/image-resizer" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Image Resizer Online – Free & Instant | Image Size Savior" />
+        <meta name="twitter:description" content="Resize images to exact pixel dimensions, percentage scale or social media presets. Free, instant, 100% browser-based — no signup needed." />
       </Helmet>
       <Header />
       <main className="flex-1">

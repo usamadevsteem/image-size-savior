@@ -5,9 +5,8 @@ const PngToPdf = () => (
     config={{
       format: 'png',
       title: 'PNG to PDF Converter',
-      metaTitle: 'PNG to PDF Converter — Convert PNG Images to PDF Free | ImageSizePro',
-      metaDescription:
-        'Convert PNG images to PDF online for free. Combine multiple PNGs into one PDF with custom page size, orientation and margins. 100% browser-based, secure.',
+      metaTitle: 'PNG to PDF Converter – Merge Images Free | Image Size Savior',
+      metaDescription: 'Convert PNG images to PDF online for free. Combine multiple PNGs into one PDF with custom page size, orientation and margins. Browser-based, secure.',
       canonical: 'https://image-size-pro.lovable.app/png-to-pdf',
       h1: 'PNG to PDF Converter',
       intro:

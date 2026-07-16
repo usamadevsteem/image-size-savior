@@ -12,9 +12,17 @@ const NotFound = () => {
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted">
       <Helmet>
-        <title>Page Not Found – ImageSizePro</title>
-        <meta name="description" content="The page you're looking for doesn't exist. Go back to ImageSizePro homepage." />
+        <title>Page Not Found | Image Size Savior</title>
+        <meta name="description" content="The page you're looking for doesn't exist or has moved. Return to our free online image, PDF and video tools." />
         <link rel="canonical" href="https://image-size-pro.lovable.app" />
+        <meta property="og:title" content="Page Not Found | Image Size Savior" />
+        <meta property="og:description" content="The page you're looking for doesn't exist or has moved. Return to our free online image, PDF and video tools." />
+        <meta property="og:url" content="https://image-size-pro.lovable.app" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Page Not Found | Image Size Savior" />
+        <meta name="twitter:description" content="The page you're looking for doesn't exist or has moved. Return to our free online image, PDF and video tools." />
+        <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">404</h1>
