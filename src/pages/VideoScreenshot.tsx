@@ -227,15 +227,15 @@ const VideoScreenshot: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Video Screenshot Tool – Capture Frames Free | Image Size Savior</title>
+        <title>Video Screenshot Tool – Capture Frames Online Free</title>
         <meta name="description" content="Capture screenshots from any video at native resolution. Free online video frame grabber with PNG/JPG export and bulk ZIP — no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/video-screenshot" />
-        <meta property="og:title" content="Video Screenshot Tool – Capture Frames Free | Image Size Savior" />
+        <meta property="og:title" content="Video Screenshot Tool – Capture Frames Online Free" />
         <meta property="og:description" content="Capture screenshots from any video at native resolution. Free online video frame grabber with PNG/JPG export and bulk ZIP — no signup." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/video-screenshot" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Video Screenshot Tool – Capture Frames Free | Image Size Savior" />
+        <meta name="twitter:title" content="Video Screenshot Tool – Capture Frames Online Free" />
         <meta name="twitter:description" content="Capture screenshots from any video at native resolution. Free online video frame grabber with PNG/JPG export and bulk ZIP — no signup." />
       </Helmet>
       <Header />

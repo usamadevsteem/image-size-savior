@@ -113,15 +113,15 @@ const ImageSpeedAnalyzer = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Image Speed Analyzer – Optimize Web Images | Image Size Savior</title>
+        <title>Image Speed Analyzer – Optimize Website Images</title>
         <meta name="description" content="Analyze website images for size, format & load impact. Get WebP/AVIF savings and LCP fixes in seconds — free online image performance tool." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-speed-analyzer" />
-        <meta property="og:title" content="Image Speed Analyzer – Optimize Web Images | Image Size Savior" />
+        <meta property="og:title" content="Image Speed Analyzer – Optimize Website Images" />
         <meta property="og:description" content="Analyze website images for size, format & load impact. Get WebP/AVIF savings and LCP fixes in seconds — free online image performance tool." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/image-speed-analyzer" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Image Speed Analyzer – Optimize Web Images | Image Size Savior" />
+        <meta name="twitter:title" content="Image Speed Analyzer – Optimize Website Images" />
         <meta name="twitter:description" content="Analyze website images for size, format & load impact. Get WebP/AVIF savings and LCP fixes in seconds — free online image performance tool." />
       </Helmet>
 

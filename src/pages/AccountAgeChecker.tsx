@@ -327,15 +327,15 @@ const AccountAgeChecker: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Social Media Account Age Checker – Free Tool | Image Size Savior</title>
+        <title>Social Media Account Age Checker – Free Online</title>
         <meta name="description" content="Check the estimated age of Facebook, Instagram, TikTok & YouTube accounts by URL or username. Free online account age checker — no signup." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/account-age-checker" />
-        <meta property="og:title" content="Social Media Account Age Checker – Free Tool | Image Size Savior" />
+        <meta property="og:title" content="Social Media Account Age Checker – Free Online" />
         <meta property="og:description" content="Check the estimated age of Facebook, Instagram, TikTok & YouTube accounts by URL or username. Free online account age checker — no signup." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/account-age-checker" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Social Media Account Age Checker – Free Tool | Image Size Savior" />
+        <meta name="twitter:title" content="Social Media Account Age Checker – Free Online" />
         <meta name="twitter:description" content="Check the estimated age of Facebook, Instagram, TikTok & YouTube accounts by URL or username. Free online account age checker — no signup." />
       </Helmet>
       <Header />

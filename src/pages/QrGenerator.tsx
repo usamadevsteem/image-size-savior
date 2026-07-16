@@ -318,15 +318,15 @@ const QrGeneratorPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>QR Code Generator – URL, WiFi, vCard & More | Image Size Savior</title>
+        <title>QR Code Generator – URL, WiFi, vCard & More Free</title>
         <meta name="description" content="Create custom QR codes for URLs, WiFi, text, email, SMS, vCard & location. Free, instant, download as PNG or SVG — no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/generate-qr" />
-        <meta property="og:title" content="QR Code Generator – URL, WiFi, vCard & More | Image Size Savior" />
+        <meta property="og:title" content="QR Code Generator – URL, WiFi, vCard & More Free" />
         <meta property="og:description" content="Create custom QR codes for URLs, WiFi, text, email, SMS, vCard & location. Free, instant, download as PNG or SVG — no signup needed." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/generate-qr" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="QR Code Generator – URL, WiFi, vCard & More | Image Size Savior" />
+        <meta name="twitter:title" content="QR Code Generator – URL, WiFi, vCard & More Free" />
         <meta name="twitter:description" content="Create custom QR codes for URLs, WiFi, text, email, SMS, vCard & location. Free, instant, download as PNG or SVG — no signup needed." />
       </Helmet>
 

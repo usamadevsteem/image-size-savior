@@ -148,15 +148,15 @@ const WordCounter: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Word Counter – Free Text & Character Counter | Image Size Savior</title>
+        <title>Free Word Counter – Words, Characters & Reading Time</title>
         <meta name="description" content="Count words, characters, sentences, paragraphs, reading time and keyword density in real time. Free online word counter — no signup needed." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/word-counter" />
-        <meta property="og:title" content="Word Counter – Free Text & Character Counter | Image Size Savior" />
+        <meta property="og:title" content="Free Word Counter – Words, Characters & Reading Time" />
         <meta property="og:description" content="Count words, characters, sentences, paragraphs, reading time and keyword density in real time. Free online word counter — no signup needed." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/word-counter" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Word Counter – Free Text & Character Counter | Image Size Savior" />
+        <meta name="twitter:title" content="Free Word Counter – Words, Characters & Reading Time" />
         <meta name="twitter:description" content="Count words, characters, sentences, paragraphs, reading time and keyword density in real time. Free online word counter — no signup needed." />
       </Helmet>
       <Header />

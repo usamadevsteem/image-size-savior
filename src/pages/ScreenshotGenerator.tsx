@@ -217,15 +217,15 @@ const ScreenshotGenerator: React.FC = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Website Screenshot Tool – Full Page Capture | Image Size Savior</title>
+        <title>Website Screenshot Tool – Free Full Page Capture</title>
         <meta name="description" content="Capture full-page screenshots of any website online. Free, instant JPG/PNG/WebP captures at any resolution — no signup, no browser extension." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/website-screenshot" />
-        <meta property="og:title" content="Website Screenshot Tool – Full Page Capture | Image Size Savior" />
+        <meta property="og:title" content="Website Screenshot Tool – Free Full Page Capture" />
         <meta property="og:description" content="Capture full-page screenshots of any website online. Free, instant JPG/PNG/WebP captures at any resolution — no signup, no browser extension." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/website-screenshot" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Website Screenshot Tool – Full Page Capture | Image Size Savior" />
+        <meta name="twitter:title" content="Website Screenshot Tool – Free Full Page Capture" />
         <meta name="twitter:description" content="Capture full-page screenshots of any website online. Free, instant JPG/PNG/WebP captures at any resolution — no signup, no browser extension." />
       </Helmet>
 
