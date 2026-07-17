@@ -7,15 +7,15 @@ const Privacy = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Privacy Policy | Image Size Savior</title>
+        <title>Privacy Policy | ImageSizePro</title>
         <meta name="description" content="Read our privacy policy. Your files are processed 100% in your browser and never uploaded to our servers. No tracking, no accounts, no data collection." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/privacy" />
-        <meta property="og:title" content="Privacy Policy | Image Size Savior" />
+        <meta property="og:title" content="Privacy Policy | ImageSizePro" />
         <meta property="og:description" content="Read our privacy policy. Your files are processed 100% in your browser and never uploaded to our servers. No tracking, no accounts, no data collection." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/privacy" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Privacy Policy | Image Size Savior" />
+        <meta name="twitter:title" content="Privacy Policy | ImageSizePro" />
         <meta name="twitter:description" content="Read our privacy policy. Your files are processed 100% in your browser and never uploaded to our servers. No tracking, no accounts, no data collection." />
       </Helmet>
       <Header />

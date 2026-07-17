@@ -125,15 +125,15 @@ export default function ImageToText() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>Image to Text Converter – Free OCR | Image Size Savior</title>
+        <title>Image to Text Converter – Free OCR | ImageSizePro</title>
         <meta name="description" content="Extract text from photos and scans with our free online OCR tool. Supports English, Urdu, Arabic, Hindi & 20+ languages — instant and accurate." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-to-text" />
-        <meta property="og:title" content="Image to Text Converter – Free OCR | Image Size Savior" />
+        <meta property="og:title" content="Image to Text Converter – Free OCR | ImageSizePro" />
         <meta property="og:description" content="Extract text from photos and scans with our free online OCR tool. Supports English, Urdu, Arabic, Hindi & 20+ languages — instant and accurate." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/image-to-text" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Image to Text Converter – Free OCR | Image Size Savior" />
+        <meta name="twitter:title" content="Image to Text Converter – Free OCR | ImageSizePro" />
         <meta name="twitter:description" content="Extract text from photos and scans with our free online OCR tool. Supports English, Urdu, Arabic, Hindi & 20+ languages — instant and accurate." />
       </Helmet>
 

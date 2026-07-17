@@ -5,7 +5,7 @@ const PdfToJpg = () => (
     config={{
       format: 'jpeg',
       title: 'PDF to JPG Converter',
-      metaTitle: 'PDF to JPG Converter – Pages to Images Free | Image Size Savior',
+      metaTitle: 'PDF to JPG Converter – Pages to Images Free | ImageSizePro',
       metaDescription: 'Convert PDF pages to high-quality JPG images online free. Choose DPI, quality, page range and download as ZIP. Browser-based, no uploads required.',
       canonical: 'https://image-size-pro.lovable.app/pdf-to-jpg',
       h1: 'PDF to JPG Converter',

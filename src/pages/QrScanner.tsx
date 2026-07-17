@@ -252,15 +252,15 @@ const QrScannerPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>QR Code Scanner Online – Image or Camera | Image Size Savior</title>
+        <title>QR Code Scanner Online – Image or Camera | ImageSizePro</title>
         <meta name="description" content="Scan QR codes online from an uploaded image or your camera. Free, instant, browser-based QR reader — no app or signup required." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/qr-scanner" />
-        <meta property="og:title" content="QR Code Scanner Online – Image or Camera | Image Size Savior" />
+        <meta property="og:title" content="QR Code Scanner Online – Image or Camera | ImageSizePro" />
         <meta property="og:description" content="Scan QR codes online from an uploaded image or your camera. Free, instant, browser-based QR reader — no app or signup required." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/qr-scanner" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="QR Code Scanner Online – Image or Camera | Image Size Savior" />
+        <meta name="twitter:title" content="QR Code Scanner Online – Image or Camera | ImageSizePro" />
         <meta name="twitter:description" content="Scan QR codes online from an uploaded image or your camera. Free, instant, browser-based QR reader — no app or signup required." />
       </Helmet>
 
