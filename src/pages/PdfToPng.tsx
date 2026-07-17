@@ -5,7 +5,7 @@ const PdfToPng = () => (
     config={{
       format: 'png',
       title: 'PDF to PNG Converter',
-      metaTitle: 'PDF to PNG Converter – Pages to Images Free | Image Size Savior',
+      metaTitle: 'PDF to PNG Converter – Pages to Images Free | ImageSizePro',
       metaDescription: 'Convert PDF pages to high-quality PNG images online free. Choose DPI, page range and download all images as ZIP. 100% browser-based, no uploads.',
       canonical: 'https://image-size-pro.lovable.app/pdf-to-png',
       h1: 'PDF to PNG Converter',

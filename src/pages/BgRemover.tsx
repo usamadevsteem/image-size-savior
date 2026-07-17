@@ -113,15 +113,15 @@ const BgRemover = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>AI Background Remover – Free Online | Image Size Savior</title>
+        <title>AI Background Remover – Free Online | ImageSizePro</title>
         <meta name="description" content="Remove image backgrounds instantly with AI. Get clean transparent PNG cutouts in seconds — free, online, no signup or watermark." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/background-remover" />
-        <meta property="og:title" content="AI Background Remover – Free Online | Image Size Savior" />
+        <meta property="og:title" content="AI Background Remover – Free Online | ImageSizePro" />
         <meta property="og:description" content="Remove image backgrounds instantly with AI. Get clean transparent PNG cutouts in seconds — free, online, no signup or watermark." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/background-remover" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Background Remover – Free Online | Image Size Savior" />
+        <meta name="twitter:title" content="AI Background Remover – Free Online | ImageSizePro" />
         <meta name="twitter:description" content="Remove image backgrounds instantly with AI. Get clean transparent PNG cutouts in seconds — free, online, no signup or watermark." />
       </Helmet>
       <Header />

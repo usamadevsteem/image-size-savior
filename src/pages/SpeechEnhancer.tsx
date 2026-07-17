@@ -246,15 +246,15 @@ const SpeechEnhancer = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
-        <title>AI Speech Enhancer – Remove Noise & Echo | Image Size Savior</title>
+        <title>AI Speech Enhancer – Remove Noise & Echo | ImageSizePro</title>
         <meta name="description" content="Clean up voice recordings with AI. Remove background noise, echo and reverb from MP3, WAV & AAC — free, browser-based, no uploads." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/speech-enhancer" />
-        <meta property="og:title" content="AI Speech Enhancer – Remove Noise & Echo | Image Size Savior" />
+        <meta property="og:title" content="AI Speech Enhancer – Remove Noise & Echo | ImageSizePro" />
         <meta property="og:description" content="Clean up voice recordings with AI. Remove background noise, echo and reverb from MP3, WAV & AAC — free, browser-based, no uploads." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/speech-enhancer" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Speech Enhancer – Remove Noise & Echo | Image Size Savior" />
+        <meta name="twitter:title" content="AI Speech Enhancer – Remove Noise & Echo | ImageSizePro" />
         <meta name="twitter:description" content="Clean up voice recordings with AI. Remove background noise, echo and reverb from MP3, WAV & AAC — free, browser-based, no uploads." />
       </Helmet>
 

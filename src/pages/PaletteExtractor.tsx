@@ -180,15 +180,15 @@ const PaletteExtractor = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Color Palette Extractor from Image | Image Size Savior</title>
+        <title>Color Palette Extractor from Image | ImageSizePro</title>
         <meta name="description" content="Extract dominant colors from any image and get instant HEX, RGB & HSL values. Free online color palette generator — no signup required." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/color-palette" />
-        <meta property="og:title" content="Color Palette Extractor from Image | Image Size Savior" />
+        <meta property="og:title" content="Color Palette Extractor from Image | ImageSizePro" />
         <meta property="og:description" content="Extract dominant colors from any image and get instant HEX, RGB & HSL values. Free online color palette generator — no signup required." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/color-palette" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Color Palette Extractor from Image | Image Size Savior" />
+        <meta name="twitter:title" content="Color Palette Extractor from Image | ImageSizePro" />
         <meta name="twitter:description" content="Extract dominant colors from any image and get instant HEX, RGB & HSL values. Free online color palette generator — no signup required." />
       </Helmet>
       <Header />

@@ -128,15 +128,15 @@ const ImageCompressor = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Image Compressor – Compress Below 100KB | Image Size Savior</title>
+        <title>Image Compressor – Compress Below 100KB | ImageSizePro</title>
         <meta name="description" content="Free online image compressor. Shrink JPG, PNG & WebP below 100KB in bulk. Instant, browser-based, no uploads or signup required." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/image-compressor" />
-        <meta property="og:title" content="Image Compressor – Compress Below 100KB | Image Size Savior" />
+        <meta property="og:title" content="Image Compressor – Compress Below 100KB | ImageSizePro" />
         <meta property="og:description" content="Free online image compressor. Shrink JPG, PNG & WebP below 100KB in bulk. Instant, browser-based, no uploads or signup required." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/image-compressor" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Image Compressor – Compress Below 100KB | Image Size Savior" />
+        <meta name="twitter:title" content="Image Compressor – Compress Below 100KB | ImageSizePro" />
         <meta name="twitter:description" content="Free online image compressor. Shrink JPG, PNG & WebP below 100KB in bulk. Instant, browser-based, no uploads or signup required." />
       </Helmet>
       <Header />

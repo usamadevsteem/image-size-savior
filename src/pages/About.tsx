@@ -8,15 +8,15 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>About Us – Free Bulk Image Tools | Image Size Savior</title>
+        <title>About Us – Free Bulk Image Tools | ImageSizePro</title>
         <meta name="description" content="Learn about Image Size Savior — a free, privacy-first suite of image, PDF and video tools that run entirely in your browser. No uploads, ever." />
         <link rel="canonical" href="https://image-size-pro.lovable.app/about" />
-        <meta property="og:title" content="About Us – Free Bulk Image Tools | Image Size Savior" />
+        <meta property="og:title" content="About Us – Free Bulk Image Tools | ImageSizePro" />
         <meta property="og:description" content="Learn about Image Size Savior — a free, privacy-first suite of image, PDF and video tools that run entirely in your browser. No uploads, ever." />
         <meta property="og:url" content="https://image-size-pro.lovable.app/about" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Us – Free Bulk Image Tools | Image Size Savior" />
+        <meta name="twitter:title" content="About Us – Free Bulk Image Tools | ImageSizePro" />
         <meta name="twitter:description" content="Learn about Image Size Savior — a free, privacy-first suite of image, PDF and video tools that run entirely in your browser. No uploads, ever." />
       </Helmet>
       <Header />

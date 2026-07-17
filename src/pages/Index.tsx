@@ -228,15 +228,15 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Helmet>
-        <title>Bulk Image Compressor Below 100KB | Image Size Savior</title>
+        <title>Bulk Image Compressor Below 100KB | ImageSizePro</title>
         <meta name="description" content="Compress JPG, PNG & WebP images below 100KB in bulk — free, instant and 100% browser-based. No uploads, no signup, up to 300 images at once." />
         <link rel="canonical" href="https://image-size-pro.lovable.app" />
-        <meta property="og:title" content="Bulk Image Compressor Below 100KB | Image Size Savior" />
+        <meta property="og:title" content="Bulk Image Compressor Below 100KB | ImageSizePro" />
         <meta property="og:description" content="Compress JPG, PNG & WebP images below 100KB in bulk — free, instant and 100% browser-based. No uploads, no signup, up to 300 images at once." />
         <meta property="og:url" content="https://image-size-pro.lovable.app" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Bulk Image Compressor Below 100KB | Image Size Savior" />
+        <meta name="twitter:title" content="Bulk Image Compressor Below 100KB | ImageSizePro" />
         <meta name="twitter:description" content="Compress JPG, PNG & WebP images below 100KB in bulk — free, instant and 100% browser-based. No uploads, no signup, up to 300 images at once." />
       </Helmet>
 
