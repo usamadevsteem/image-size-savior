@@ -350,8 +350,13 @@ export async function downloadVideo(
     }
 
     onProgress(100);
+    const blobParts = chunks.map((chunk) => {
+      const buffer = new ArrayBuffer(chunk.byteLength);
+      new Uint8Array(buffer).set(chunk);
+      return buffer;
+    });
     return {
-      blob: new Blob(chunks, { type: response.headers.get("content-type") || "application/octet-stream" }),
+      blob: new Blob(blobParts, { type: response.headers.get("content-type") || "application/octet-stream" }),
       filename,
     };
   } catch (error) {
